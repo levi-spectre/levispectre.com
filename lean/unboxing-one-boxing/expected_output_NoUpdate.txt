@@ -1,0 +1,7 @@
+'NoUpdate.lift_agrees' depends on axioms: [propext]
+'NoUpdate.earlier_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoUpdate.not_a_partition_in_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoUpdate.cells_are_a_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoUpdate.no_outcome_ruled_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoUpdate.nothing_learned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoUpdate.no_update' depends on axioms: [propext, Classical.choice, Quot.sound]

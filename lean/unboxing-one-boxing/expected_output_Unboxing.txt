@@ -1,0 +1,5 @@
+'Unboxing.the_two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unboxing.selling_is_buying_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unboxing.tails_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unboxing.book_in_amins_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unboxing.heads_wakings' depends on axioms: [propext, Classical.choice, Quot.sound]
