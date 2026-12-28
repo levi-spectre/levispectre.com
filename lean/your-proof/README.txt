@@ -3,6 +3,7 @@ Lean 4 check of the proofs in "Your proof"
 
 Files (each stands alone)
   YourProof.lean             the main proof, Sure Thing, section 5.1, section 5.3, the models
+  EveryBias.lean             section 2.1, the wrong value at any bias
   Displays.lean              the paper's other numbered displays, and numbers given in the text
   OneBoxing.lean             the skeleton of section 4.1
   Cases.lean                 the cases of the paper as finite models, with their values
@@ -15,6 +16,9 @@ What is checked
   - The main proof of the paper, steps (1) to (5): from the recording's values (the coin at 1/2,
     the ball at 1/2, the two independent) and the construction (two cells that partition your
     measure, each with the recording's ratio for heads given the day's waking), heads has 1/3.
+  - Section 2.1 (EveryBias.lean): the same proof with a coin of any value h strictly between 0
+    and 1. Heads has h/(2 - h), which is less than h. And however the rule divides the value of
+    heads between its two wakings, heads has h by the rule.
   - The model in sets of Appendix B: two measures that meet every condition of the proof, so
     the theorem is not empty. A four-point case does the same for section 5.3.
   - Section 5.1: the subdivision lemma; (S1), Sure Thing inside E; (S3), which is (B): in any
@@ -45,6 +49,7 @@ How to run it
   1. Install Lean 4 (https://lean-lang.org). The files were checked with version 4.36.0.
   2. Run each file by itself:
        lean YourProof.lean
+       lean EveryBias.lean
        lean Displays.lean
        lean OneBoxing.lean
        lean Cases.lean
