@@ -1,0 +1,3 @@
+'Levels.no_whole_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levels.never_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levels.planning_level' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,5 @@
 /-
-  Lean 4 check for the paper "Unboxing one-boxing" (Levi Spectre, draft, December 2026): the
-  passage after the proof in section 3, the one that ends on the no-update lemma.
+  Lean 4 check for the paper "Unboxing one-boxing: a probabilistic adequacy criterion" (Levi Spectre, December 2026): display (N) of section 5 and the passage around it.
 
   Stand-alone, Lean 4.36.0, nothing beyond Lean's own library:  lean NoUpdate.lean
   `Measure`, `ind`, the six points and your measure `piModel q` are as in Unboxing.lean,
@@ -239,6 +238,49 @@ theorem nothing_learned (q : Rat) (hq0 : 0 < q) (hq1 : q < 1) (E : Outcome → P
     · exact ind_eq_one e4
   · simp only [prModel, e1, e2, e3, e4]; grind
 
+/-- Display (N) for any measure. Let `m` be any standard measure on the six points in which the
+    events below are in the algebra and each of the four outcomes has a positive value. Then an
+    event `E` of the recording's algebra that is certain in `m` takes place on all four outcomes,
+    and so has the value 1 in `Pr` too. No value of `m` is used beyond these. -/
+theorem nothing_learned_any (m : Measure Point) (E : Outcome → Prop)
+    (hE : m.ev (fun pt => E (out pt))) (hO : ∀ o, m.ev (fun pt => out pt = o))
+    (pos : ∀ o, 0 < m.P (fun pt => out pt = o))
+    (h : m.P (fun pt => E (out pt)) = 1) :
+    (∀ o, E o) ∧ prModel.P E = 1 := by
+  have hall : ∀ o, E o := by
+    intro o
+    apply Classical.byContradiction
+    intro hn
+    have hnE := m.ev_not hE
+    have c1 := m.add hE hnE (fun ω hh => hh.2 hh.1)
+    have t1 : (fun pt => E (out pt) ∨ ¬ E (out pt)) = (fun _ : Point => True) := by
+      funext pt; exact propext ⟨fun _ => trivial, fun _ => Classical.em _⟩
+    rw [t1, m.total, h] at c1
+    have hR := m.ev_and hnE (m.ev_not (hO o))
+    have c2 := m.add (hO o) hR (fun ω hh => hh.2.2 hh.1)
+    have t2 : (fun pt => out pt = o ∨ (¬ E (out pt) ∧ ¬ out pt = o))
+        = (fun pt => ¬ E (out pt)) := by
+      funext pt
+      refine propext ⟨?_, ?_⟩
+      · intro hh
+        cases hh with
+        | inl e => rw [e]; exact hn
+        | inr e => exact e.1
+      · intro hh
+        cases Classical.em (out pt = o) with
+        | inl e => exact Or.inl e
+        | inr e => exact Or.inr ⟨hh, e⟩
+    rw [t2] at c2
+    have n1 := m.nonneg hR
+    have p1 := pos o
+    grind
+  refine ⟨hall, ?_⟩
+  have e1 : E .R1 := hall _
+  have e2 : E .R2 := hall _
+  have e3 : E .R3 := hall _
+  have e4 : E .R4 := hall _
+  simp only [prModel, e1, e2, e3, e4, ind_true]; grind
+
 /-- The no-update lemma: "Relative to the same recording, then, two situations, the earlier time
     and the waking, have two different probabilities for heads, with nothing learned between
     them."
@@ -269,4 +311,5 @@ end NoUpdate
 #print axioms NoUpdate.cells_are_a_partition
 #print axioms NoUpdate.no_outcome_ruled_out
 #print axioms NoUpdate.nothing_learned
+#print axioms NoUpdate.nothing_learned_any
 #print axioms NoUpdate.no_update

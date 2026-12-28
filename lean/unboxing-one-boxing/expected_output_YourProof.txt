@@ -1,0 +1,5 @@
+'YourProof.Measure.sure_thing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.your_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.model_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.no_other_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.model_construction_all' depends on axioms: [propext, Classical.choice, Quot.sound]

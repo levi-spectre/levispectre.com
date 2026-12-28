@@ -1,14 +1,10 @@
 /-
-  Lean 4 check for the paper "Unboxing one-boxing" (Levi Spectre, draft, December 2026): the
-  statements of section 4 that have no theorem of their own in the Lean files of "Your proof"
-  (YourProof.lean, Displays.lean, Cases.lean, OneBoxing.lean), because they are new in this
-  paper or are told here in Amin's case where "Your proof" tells them in another.
-
-  The other calculations of the paper are in those four files (see README.txt).
+  Lean 4 check for the paper "Unboxing one-boxing: a probabilistic adequacy criterion" (Levi Spectre, December 2026): the two sides of the ticket and the tails price of section 6,
+  in Amin's case.
 
   Stand-alone, Lean 4.36.0, nothing beyond Lean's own library:  lean Unboxing.lean
-  The `Measure` structure, `ind`, the six points and your measure `piModel q` are copied from
-  Cases.lean without change. `pi` is your measure. `piModel q` has `pi(a) = q`, at every
+  The `Measure` structure, `ind`, the six points and your measure `piModel q` are those of the
+  proof of section 5. `pi` is your measure. `piModel q` has `pi(a) = q`, at every
   `0 < q < 1`.
 -/
 
@@ -55,11 +51,11 @@ theorem ind_or {p q : Prop} (h : ¬ (p ∧ q)) : ind (p ∨ q) = ind p + ind q :
 theorem wind_nonneg (w : Rat) (hw : 0 ≤ w) (p : Prop) : 0 ≤ w * ind p := by
   rcases ind_cases p with h | h <;> rw [h] <;> grind
 
-/-- The six points ((B1) in Appendix B of "Your proof"): an outcome together with a day on which it has a waking. -/
+/-- The six points (B1): an outcome together with a day on which it has a waking. -/
 inductive Point | R1M | R2T | R3M | R3T | R4M | R4T
   deriving DecidableEq
 
-/-- The sets of (B2) there, written out point by point as the display lists them. -/
+/-- The sets of (B2), written out point by point as the display lists them. -/
 def Hpt : Point → Prop | .R1M => True | .R2T => True | _ => False
 def Cpt : Point → Prop | .R1M => True | .R3M => True | .R3T => True | _ => False
 def Mpt : Point → Prop | .R2T => False | _ => True
@@ -67,7 +63,7 @@ def Tpt : Point → Prop | .R1M => False | _ => True
 def apt : Point → Prop | .R1M => True | .R3M => True | .R4M => True | _ => False
 def bpt : Point → Prop | .R2T => True | .R3T => True | .R4T => True | _ => False
 
-/-- Your measure on the six points ((B3) there): `q/3` on each Monday point, `(1-q)/3` on each Tuesday
+/-- Your measure on the six points (B3): `q/3` on each Monday point, `(1-q)/3` on each Tuesday
     point (copied from YourProof.lean). -/
 noncomputable def piModel (q : Rat) (hq0 : 0 < q) (hq1 : q < 1) : Measure Point where
   ev := fun _ => True
@@ -91,7 +87,7 @@ noncomputable def piModel (q : Rat) (hq0 : 0 < q) (hq1 : q < 1) : Measure Point 
     have h4 := ind_or (h .R3T); have h5 := ind_or (h .R4M); have h6 := ind_or (h .R4T)
     simp only [h1, h2, h3, h4, h5, h6]; grind
 
-/-! ## Section 4: the two sides of the ticket
+/-! ## Section 6: the two sides of the ticket
 
 "If she buys the ticket, she pays you your price and you pay her 1 on heads and nothing on tails.
 If she sells it, you pay her your price and she pays you 1 on heads and nothing on tails. One side
@@ -141,16 +137,14 @@ theorem tails_price (q : Rat) (hq0 : 0 < q) (hq1 : q < 1) (y : Rat) :
   rw [hH, hT]
   refine ⟨rfl, rfl, ?_, ?_, ?_⟩ <;> grind
 
-/-! ## Section 4: the book, told in Amin's case
+/-! ## Section 6.4: the book, told in Amin's case
 
-"Imagine a planning stage, before the experiment, at which a first bet is given, +8 on heads and
--7 on tails, worth +1/2 at the coin's 1/2. ...
+"Imagine that before the experiment a first bet is given, +8 on heads and -7 on tails, worth +1/2 at the coin's 1/2. ...
 On heads it costs you 9. On tails it pays 6 ... the book gives `deal' at a waking the value
 1/3(-9) + 2/3(6) = +1. The two bets together lose 1 on heads and 1 on tails. Suppose instead that
 you receive 3 at each tails waking at which you say `deal' ... 1/3(-9) + 1/3(3) + 1/3(3) = -1."
 
-In Cases.lean of "Your proof" (`schwarz_book`) this is stated on Sleeping Beauty's three wakings at a third each.
-Here it is stated on your measure in Amin's case, `piModel q`, where heads has a Monday waking or
+It is stated here on your measure in Amin's case, `piModel q`, where heads has a Monday waking or
 a Tuesday one. -/
 
 /-- At every `pi(a) = q`: the first bet is worth 1/2 at the coin's 1/2; `deal' as the book counts
