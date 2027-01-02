@@ -1,4 +1,4 @@
-/- A Lean 4 check of section 2.1 of "Your proof", the wrong value at any bias.
+/- A Lean 4 check of section 2.1 of "Your proof, here and now", the wrong value at any bias.
    The measure and the Sure Thing theorem are those of YourProof.lean. Run:  lean EveryBias.lean -/
 
 namespace YourProof
@@ -125,7 +125,7 @@ theorem P_false : m.P (fun _ => False) = 0 := by
 
 /-- **Sure Thing over two cells that partition the measure**, at any ratio `r`:
     if `π(X | a) = π(X | b) = r`, `π(a ∧ b) = 0` and `π(a ∨ b) = 1`, then `π(X) = r`.
-    Step (5) of the main proof is this at `r = 1/3`. Step (S3) of section 5.1 is this in the
+    Step (5) of the main proof is this at `r = 1/3`. Step (S2) of section 5.1 is this in the
     later measure. -/
 theorem sure_thing_cells {X a b : Ω → Prop} {r : Rat} (hX : m.ev X) (ha : m.ev a) (hb : m.ev b)
     (a_pos : m.P a ≠ 0) (b_pos : m.P b ≠ 0)
@@ -170,7 +170,7 @@ theorem sure_thing_cells {X a b : Ω → Prop} {r : Rat} (hX : m.ev X) (ha : m.e
   exact arithCells _ _ _ _ _ _ _ _ _ _ _ _ _ _ s1 s2 s3 s4 s5 n1 p1 s6 n2 p2 a_pos b_pos ra rb
     h_and h_or
 
-/-- **(S4), second half: total probability.** `π(X) = π(E) π(X | E) + π(¬E) π(X | ¬E)`. -/
+/-- **Total probability** (not a step in the paper). `π(X) = π(E) π(X | E) + π(¬E) π(X | ¬E)`. -/
 theorem total_probability {X E : Ω → Prop} (hX : m.ev X) (hE : m.ev E)
     (hE0 : m.P E ≠ 0) (hE1 : m.P (fun ω => ¬ E ω) ≠ 0) :
     m.P X = m.P E * m.cond X E + m.P (fun ω => ¬ E ω) * m.cond X (fun ω => ¬ E ω) := by
@@ -207,7 +207,7 @@ theorem sure_thing_within {X E a1 a2 : Ω → Prop} {c : Rat} (hX : m.ev X)
   rw [e, pXE, pE]
   exact arithWithin _ _ _ _ _ r1 r2 q1 q2
 
-/-- **(S3) at the edge, where the one cell is all of `E`.** In any measure in which `E` is
+/-- **(S2) at the edge, where the one cell is all of `E`.** In any measure in which `E` is
     certain and `X` has the ratio `c` given `E`, the unconditional probability of `X` is `c`. -/
 theorem certain_gives_ratio {X E : Ω → Prop} {c : Rat} (hX : m.ev X) (hE : m.ev E)
     (E_certain : m.P E = 1) (ratio : m.cond X E = c) : m.P X = c := by
@@ -319,19 +319,243 @@ theorem every_bias {Ω Ω' : Type} (b : Rat) (h0 : 0 < b) (h1 : b < 1)
     (construction_b.trans t2) four_and four_or
   exact ⟨v, by rw [v]; exact arithSmaller b h0 h1⟩
 
-/-- The third result is the case `b = 1/2`. -/
+/-- One third for heads is the case `b = 1/2`. -/
 theorem third_is_a_case : (1/2 : Rat)/(2 - 1/2) = 1/3 := by grind
 
-/-- **The rule's value is the toss's value, however heads is divided among its wakings.** `W1`
-    and `W2` are heads' two wakings, exclusive and together heads, with shares `s` and `1 - s`
-    of the toss's value `b`, for any `s`. Heads then has `b`. -/
+/-- Heads' two wakings, one with each kind of ball, are exclusive and together heads. Whatever
+    shares `s` and `1 - s` of the toss's value `b` they have, heads has `b`. -/
 theorem any_division {Ω : Type} (m : Measure Ω) (W1 W2 : Ω → Prop) (h1 : m.ev W1)
     (h2 : m.ev W2) (excl : ∀ ω, ¬ (W1 ω ∧ W2 ω)) (b s : Rat)
     (v1 : m.P W1 = s * b) (v2 : m.P W2 = (1 - s) * b) :
     m.P (fun ω => W1 ω ∨ W2 ω) = b := by
   rw [m.add h1 h2 excl, v1, v2]; grind
 
+/-! ## Any coin and any urn, without the swap -/
+
+theorem arithCellBelow (h c : Rat) (h0 : 0 < h) (h1 : h < 1) (c0 : 0 < c) (c1 : c < 1) :
+    h * c / (h * c + (1 - h)) < h := by
+  have p : 0 < h * c := Rat.mul_pos h0 c0
+  have d : 0 < h * c + (1 - h) := by grind
+  rw [Rat.div_lt_iff d]
+  have k : 0 < h * ((1 - h) * (1 - c)) := Rat.mul_pos h0 (Rat.mul_pos (by grind) (by grind))
+  grind
+
+theorem arithMix (PH xa xb pa pb h : Rat) (s : PH = xa + xb) (t : pa + pb = 1)
+    (a0 : 0 < pa) (b0 : 0 < pb) (la : xa / pa < h) (lb : xb / pb < h) : PH < h := by
+  rw [Rat.div_lt_iff a0] at la; rw [Rat.div_lt_iff b0] at lb
+  have e : h * pa + h * pb = h := by rw [← Rat.mul_add, t]; grind
+  grind
+
+/-- Given a Monday waking, and given a Tuesday waking, heads is below the coin's own bias `h` in the
+    recording's measure, at any coin `h` and any urn `c`. -/
+theorem cells_below {Ω : Type} (h c : Rat) (h0 : 0 < h) (h1 : h < 1) (c0 : 0 < c) (c1 : c < 1)
+    (Pr : Measure Ω) (H C : Ω → Prop) (hH : Pr.ev H) (hC : Pr.ev C)
+    (coin : Pr.P H = h) (ball : Pr.P C = c) (indep : Pr.cond H C = Pr.P H) :
+    Pr.cond H (M H C) < h ∧ Pr.cond H (T H C) < h := by
+  have s1 := Pr.split hH hC
+  have k := Pr.compl hH
+  have cz : c ≠ 0 := by grind
+  have o1 : Pr.P (fun ω => H ω ∧ C ω) = h * c := by
+    unfold Measure.cond at indep; rw [ball, coin] at indep; grind
+  have o2 : Pr.P (fun ω => H ω ∧ ¬ C ω) = h * (1 - c) := by rw [coin, o1] at s1; grind
+  have nh : Pr.P (fun ω => ¬ H ω) = 1 - h := by rw [coin] at k; grind
+  have eM : (fun ω => H ω ∧ M H C ω) = (fun ω => H ω ∧ C ω) := by
+    funext ω; apply propext; unfold M; constructor
+    · intro x; cases x.2 with
+      | inl y => exact y
+      | inr n => exact absurd x.1 n
+    · intro x; exact ⟨x.1, Or.inl x⟩
+  have eT : (fun ω => H ω ∧ T H C ω) = (fun ω => H ω ∧ ¬ C ω) := by
+    funext ω; apply propext; unfold T; constructor
+    · intro x; cases x.2 with
+      | inl y => exact y
+      | inr n => exact absurd x.1 n
+    · intro x; exact ⟨x.1, Or.inl x⟩
+  have dM : Pr.P (M H C) = h * c + (1 - h) := by
+    have a := Pr.add (Pr.ev_and hH hC) (Pr.ev_not hH) (by intro ω x; exact x.2 x.1.1)
+    rw [o1, nh] at a; exact a
+  have dT : Pr.P (T H C) = h * (1 - c) + (1 - h) := by
+    have a := Pr.add (Pr.ev_and hH (Pr.ev_not hC)) (Pr.ev_not hH) (by intro ω x; exact x.2 x.1.1)
+    rw [o2, nh] at a; exact a
+  unfold Measure.cond
+  rw [eM, eT, o1, o2, dM, dT]
+  exact ⟨arithCellBelow h c h0 h1 c0 c1, arithCellBelow h (1 - c) h0 h1 (by grind) (by grind)⟩
+
+/-- **The wrong value at any coin and any urn.** No swap and no value of the two cells is used. Your
+    cells, `a` and not-`a`, are both possible and keep the recording's ratios for heads. Then heads
+    is below the coin's own bias `h`, at every `h` and every `c` strictly between 0 and 1. -/
+theorem below_at_any_bias {Ω Ω' : Type} (h c : Rat) (h0 : 0 < h) (h1 : h < 1) (c0 : 0 < c)
+    (c1 : c < 1) (Pr : Measure Ω) (H C : Ω → Prop) (hH : Pr.ev H) (hC : Pr.ev C)
+    (coin : Pr.P H = h) (ball : Pr.P C = c) (indep : Pr.cond H C = Pr.P H)
+    (π : Measure Ω') (H' a : Ω' → Prop) (hH' : π.ev H') (ha : π.ev a)
+    (a_pos : 0 < π.P a) (b_pos : 0 < π.P (fun ω => ¬ a ω))
+    (construction_a : π.cond H' a = Pr.cond H (M H C))
+    (construction_b : π.cond H' (fun ω => ¬ a ω) = Pr.cond H (T H C)) :
+    π.P H' < h := by
+  obtain ⟨m, t⟩ := cells_below h c h0 h1 c0 c1 Pr H C hH hC coin ball indep
+  rw [← construction_a] at m; rw [← construction_b] at t
+  exact arithMix _ _ _ _ _ h (π.split hH' ha) (π.compl ha) a_pos b_pos m t
+
+/-! ## The rule: each outcome's probability divided between its wakings, in any way -/
+
+/-- The six wakings. The two heads outcomes have one waking each; the two tails outcomes have two
+    each, with shares `u`, `1 - u` and `v`, `1 - v`, any at all. The total is 1 and heads has `h`,
+    which is never the proved `h/(2 - h)`. -/
+theorem rule_at_any_shares (h c u v : Rat) (h0 : 0 < h) (h1 : h < 1) :
+    h*c + h*(1-c) + ((1-h)*c*u + (1-h)*c*(1-u)) + ((1-h)*(1-c)*v + (1-h)*(1-c)*(1-v)) = 1 ∧
+    h*c + h*(1-c) = h ∧ h ≠ h/(2-h) := by
+  refine ⟨by grind, by grind, fun e => ?_⟩
+  have l := arithSmaller h h0 h1
+  rw [← e] at l; grind
+
+/-! ## Section 7.3: self-sampling with `N` outsiders, at any bias -/
+
+/-- Each heads waking has `1/(N+1)` of its outcome and each tails waking `1/(N+2)` of its outcome;
+    there are two tails wakings to an outcome. Heads to tails is as `h(N+2)` to `2(1-h)(N+1)`,
+    heads is above the proved `h/(2 - h)`, and so differs from it, at every `N`. -/
+theorem outsiders_any_bias (h : Rat) (N : Nat) (h0 : 0 < h) (h1 : h < 1) :
+    (h/((N:Rat)+1)) * (2*(1-h)*((N:Rat)+1)) = (2*((1-h)/((N:Rat)+2))) * (h*((N:Rat)+2)) ∧
+    h/(2-h) < h*((N:Rat)+2) / (h*((N:Rat)+2) + 2*(1-h)*((N:Rat)+1)) := by
+  have hn : (0:Rat) ≤ (N:Rat) := by grind
+  generalize (N:Rat) = n at *
+  have n1 : n + 1 ≠ 0 := by grind
+  have n2 : n + 2 ≠ 0 := by grind
+  refine ⟨by grind, ?_⟩
+  have d1 : 0 < 2 - h := by grind
+  have p1 : 0 < h*(n+2) := Rat.mul_pos h0 (by grind)
+  have p2 : 0 < (1-h)*(n+1) := Rat.mul_pos (by grind) (by grind)
+  have d2 : 0 < h*(n+2) + 2*(1-h)*(n+1) := by grind
+  rw [Rat.div_lt_iff d1]
+  have e : h*(n+2) / (h*(n+2) + 2*(1-h)*(n+1)) * (2-h)
+      = (h*(n+2)*(2-h)) / (h*(n+2) + 2*(1-h)*(n+1)) := by grind
+  rw [e, Rat.lt_div_iff d2]
+  have k : 0 < h*(1-h) := Rat.mul_pos h0 (by grind)
+  grind
+
+/-! ## The exact value at any coin and any urn: the swap -/
+
+/-- The tag-swapping lemma, at any bias `h` of the coin and any distribution `c` of the urn. `s` and `t` are the common factors of your two cells: by the
+    construction each cell keeps the recording's proportions. The swap: the odds of the Monday to
+    the Tuesday waking, given tails and a Monday ball, are the odds of the Tuesday to the Monday
+    waking, given tails and a Tuesday ball (here as equal products of the four values). Then
+    `s = t = 1/(2 - h)`, and heads is `h/(2 - h)`, whatever `c` is. No measure that meets the
+    conditions gives heads another value. -/
+theorem tag_swapping_lemma (h c s t : Rat) (h1 : h < 1) (c0 : 0 < c) (c1 : c < 1) (s0 : 0 < s) (t0 : 0 < t)
+    (swap : ((1-h)*c*s) * ((1-h)*(1-c)*s) = ((1-h)*c*t) * ((1-h)*(1-c)*t))
+    (total : h*c*s + (1-h)*c*s + (1-h)*(1-c)*s + h*(1-c)*t + (1-h)*c*t + (1-h)*(1-c)*t = 1) :
+    s = t ∧ s * (2 - h) = 1 ∧ (h*c*s + h*(1-c)*t) * (2 - h) = h := by
+  have k1 : (1-h) ≠ 0 := by grind
+  have k2 : c ≠ 0 := by grind
+  have k3 : (1-c) ≠ 0 := by grind
+  have f : (1-h) * ((1-h) * (c * ((1-c) * ((s - t) * (s + t))))) = 0 := by grind
+  have st : s = t := by
+    rcases Rat.mul_eq_zero.mp f with z | z
+    · exact absurd z k1
+    rcases Rat.mul_eq_zero.mp z with z | z
+    · exact absurd z k1
+    rcases Rat.mul_eq_zero.mp z with z | z
+    · exact absurd z k2
+    rcases Rat.mul_eq_zero.mp z with z | z
+    · exact absurd z k3
+    rcases Rat.mul_eq_zero.mp z with z | z <;> grind
+  subst st
+  have u : s * (2 - h) = 1 := by grind
+  refine ⟨rfl, u, ?_⟩
+  have v : (h*c*s + h*(1-c)*s) * (2 - h) = h * (s * (2 - h)) := by grind
+  rw [v, u]; grind
+
+/-- The totals of the two cells are positive. -/
+theorem denominators (h c : Rat) (h0 : 0 < h) (h1 : h < 1) (c0 : 0 < c) (c1 : c < 1) :
+    0 < h * c + 1 - h ∧ 0 < h * (1 - c) + 1 - h ∧ 0 < 2 - h := by
+  have a : 0 < h * c := Rat.mul_pos h0 c0
+  have b : 0 < h * (1 - c) := Rat.mul_pos h0 (by grind)
+  refine ⟨?_, ?_, ?_⟩ <;> grind
+
+theorem pos_div (x y : Rat) (hx : 0 < x) (hy : 0 < y) : 0 < x / y := by
+  have h := Rat.mul_pos hx (Rat.inv_pos.mpr hy)
+  rw [Rat.div_def]; exact h
+
+theorem cancel (x y t : Rat) (hy : y ≠ 0) (ht : t ≠ 0) : x * t / (y * t) = x / y := by
+  have yt : y * t ≠ 0 := by
+    intro e
+    rcases Rat.mul_eq_zero.mp e with z | z
+    · exact hy z
+    · exact ht z
+  have k : x * t = (x / y) * (y * t) := by
+    have k0 : x = (x / y) * y := by grind
+    grind
+  have k2 : (x / y) * (y * t) / (y * t) = x / y := by grind
+  rw [k]; exact k2
+
+/-- The six points of your measure in the uneven urn with a coin of any bias: the cell (`a` or
+    `b`) with the outcome. Weights as in section A with `s = t = 1/(2 - h)`:
+    `a`: heads-Monday `h c t`, tails-Monday `(1-h) c t`, tails-Tuesday `(1-h)(1-c) t`;
+    `b`: heads-Tuesday `h (1-c) t`, tails-Monday `(1-h) c t`, tails-Tuesday `(1-h)(1-c) t`.
+    The theorem: the weights are positive and sum to 1; given `a` each outcome has the
+    recording's value given a Monday waking, and given `b` given a Tuesday waking (the
+    construction); heads given a Monday ball, heads given a Tuesday ball and heads are all
+    `h/(2 - h)`; and `pi(C) = c`. So the conditions of section A are met together, at every
+    `0 < h < 1` and `0 < c < 1`. -/
+theorem model_any_bias (h c t : Rat) (h0 : 0 < h) (h1 : h < 1) (c0 : 0 < c) (c1 : c < 1)
+    (ht : t = 1 / (2 - h)) :
+    (0 < h * c * t ∧ 0 < (1 - h) * c * t ∧ 0 < (1 - h) * (1 - c) * t ∧ 0 < h * (1 - c) * t) ∧
+    h * c * t + (1 - h) * c * t + (1 - h) * (1 - c) * t
+      + (h * (1 - c) * t + (1 - h) * c * t + (1 - h) * (1 - c) * t) = 1 ∧
+    h * c * t / ((h * c + 1 - h) * t) = h * c / (h * c + 1 - h) ∧
+    (1 - h) * c * t / ((h * c + 1 - h) * t) = (1 - h) * c / (h * c + 1 - h) ∧
+    (1 - h) * (1 - c) * t / ((h * c + 1 - h) * t) = (1 - h) * (1 - c) / (h * c + 1 - h) ∧
+    h * (1 - c) * t / ((h * (1 - c) + 1 - h) * t) = h * (1 - c) / (h * (1 - c) + 1 - h) ∧
+    (1 - h) * c * t / ((h * (1 - c) + 1 - h) * t) = (1 - h) * c / (h * (1 - c) + 1 - h) ∧
+    (1 - h) * (1 - c) * t / ((h * (1 - c) + 1 - h) * t)
+      = (1 - h) * (1 - c) / (h * (1 - c) + 1 - h) ∧
+    h * c * t + (1 - h) * c * t + (1 - h) * (1 - c) * t = (h * c + 1 - h) * t ∧
+    h * (1 - c) * t + (1 - h) * c * t + (1 - h) * (1 - c) * t = (h * (1 - c) + 1 - h) * t ∧
+    h * c * t + (1 - h) * c * t + (1 - h) * c * t = c ∧
+    (1 - h) * (1 - c) * t + h * (1 - c) * t + (1 - h) * (1 - c) * t = 1 - c ∧
+    h * c * t / c = h / (2 - h) ∧
+    h * (1 - c) * t / (1 - c) = h / (2 - h) ∧
+    h * c * t + h * (1 - c) * t = h / (2 - h) := by
+  obtain ⟨p1, p2, p3⟩ := denominators h c h0 h1 c0 c1
+  have hd : 2 - h ≠ 0 := by grind
+  have e1 : h * c + 1 - h ≠ 0 := by grind
+  have e2 : h * (1 - c) + 1 - h ≠ 0 := by grind
+  have q1 : 0 < 1 - h := by grind
+  have q2 : 0 < 1 - c := by grind
+  have tpos : 0 < t := by rw [ht]; exact pos_div 1 (2 - h) (by grind) p3
+  have tz : t ≠ 0 := by grind
+  have tm : t * (2 - h) = 1 := by grind
+  have cz : c ≠ 0 := by grind
+  have nz : 1 - c ≠ 0 := by grind
+  have hh : h * t = h / (2 - h) := by grind
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Rat.mul_pos (Rat.mul_pos h0 c0) tpos
+  · exact Rat.mul_pos (Rat.mul_pos q1 c0) tpos
+  · exact Rat.mul_pos (Rat.mul_pos q1 q2) tpos
+  · exact Rat.mul_pos (Rat.mul_pos h0 q2) tpos
+  · grind
+  · exact cancel _ _ t e1 tz
+  · exact cancel _ _ t e1 tz
+  · exact cancel _ _ t e1 tz
+  · exact cancel _ _ t e2 tz
+  · exact cancel _ _ t e2 tz
+  · exact cancel _ _ t e2 tz
+  · grind
+  · grind
+  · grind
+  · grind
+  · have k : h * c * t = (h * t) * c := by grind
+    rw [k, ← hh]; grind
+  · have k : h * (1 - c) * t = (h * t) * (1 - c) := by grind
+    rw [k, ← hh]; grind
+  · grind
+
 end YourProof
 
 #print axioms YourProof.every_bias
 #print axioms YourProof.any_division
+#print axioms YourProof.cells_below
+#print axioms YourProof.below_at_any_bias
+#print axioms YourProof.rule_at_any_shares
+#print axioms YourProof.outsiders_any_bias
+#print axioms YourProof.tag_swapping_lemma
+#print axioms YourProof.model_any_bias

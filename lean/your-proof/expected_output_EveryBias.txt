@@ -1,2 +1,8 @@
 'YourProof.every_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YourProof.any_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.cells_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.below_at_any_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.rule_at_any_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.outsiders_any_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.tag_swapping_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YourProof.model_any_bias' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6,6 +6,8 @@
   The statements are those of Displays.lean with `K` for `Rat`. Kept over `Rat`: the finite models
   (sections ModelA, ModelC, GasStation, and modelC99_display22). Left out: rat_arch, div_lt_of_lt_mul, natcast_le, eps_mul, display19_limit, footnote_die, toyV, toyV_closed, pow_pos', bernoulli', geom_small, footnote_toy, brief_sequence; the limits use the Archimedean property, which an ordered field need not have (footnote_die went with that block). Where `grind` could not do the field arithmetic over `K` in one step, the
   arithmetic lemma's proof was split into steps; no statement was changed.
+  Display numbers in these comments are those of Draft 4 of the paper (January 2027). A numbered
+  display of Draft 3 that Draft 4 does not number is cited as, for instance, (15 of Draft 3).
 -/
 
 /-
@@ -15,7 +17,7 @@
   YourProof.lean.
 
   The letters are the paper's: `π` is your measure, and `Pr` is the recording's. In the quoted
-  LaTeX, `\prsb` prints as π and `\prany` prints as Pr. The measure of display (17) is called κ,
+  LaTeX, `\prsb` prints as π and `\prany` prints as Pr. The measure of display (17 of Draft 3) is called κ,
   as in the paper since 22 Nov (it was ν in the snapshot named above).
 
   How to read this file against the paper: each display theorem carries, in its comment, the
@@ -867,7 +869,8 @@ theorem tag_swap_by_second_partition (hc0 : 0 < c) (hc1 : c < 1) (d e : Ω' → 
 
 end TagSwap
 
-/-! ## Section 10 and Appendix C: the full measure, (24), (23), (C1), (C2), (C3) -/
+/-! ## Section 10: the full measure, (20), (19), and three displays of an earlier draft's Appendix C,
+    (C1), (C2), (C3) -/
 
 theorem arith24 (x1 x2 x3 x4 x5 x6 x7 x8 q c : K) (fair : c = 1/2)
     (h1 : x1 = q*(c/(1+c))) (h2 : x2 = q*0) (h3 : x3 = q*(c/(1+c))) (h4 : x4 = q*((1-c)/(1+c)))
@@ -923,12 +926,12 @@ theorem full_sums :
     (P_HnC π ha hb hH hC excl exh) (P_M π ha hb hH hC excl exh) (P_HM π ha hb hH hC excl exh)
     (P_T π ha hb hH hC excl exh) (P_HT π ha hb hH hC excl exh) L1 L2 L3 L4 L5 L6 L7 L8 hq0 hq1
 
-/-- **(23)**, section 10, source lines 1147-1150, as sums of the lines of (24):
+/-- **(19)**, section 10, source lines 1147-1150, as sums of the lines of (20):
     ```
     \prsb(H)=q\cdot\third+(1-q)\cdot\third=\third\qquad
     \prsb(C)=\frac{1+q}{3}
     ```
-    Choice (here and in (C1) to (C3)): the hypotheses are the six lines of (24) and its two lines
+    Choice (here and in (C1) to (C3)): the hypotheses are the six lines of (20) and its two lines
     at 0, `a`, `b` exclusive and exhaustive as sets, `0 ≤ q ≤ 1`. The paper's left side is by Sure
     Thing; here it is the sum of the heads lines, `q/3 + (1-q)/3`. -/
 theorem display23_from_lines :
@@ -939,7 +942,7 @@ theorem display23_from_lines :
   · rw [e1]; exact arithThirds q
   · exact (arithThirds q).symm.trans e2
 
-/-- **(C1)**, Appendix C, source lines 1311-1315:
+/-- **(C1)**, Appendix C of an earlier draft, source lines 1311-1315:
     ```
     \prsb(C)=\frac{1+q}{3}\qquad
     \prsb(H\mid C)=\frac{q}{1+q}\qquad
@@ -950,7 +953,7 @@ theorem displayC1 :
   obtain ⟨_, _, e3, e4, e5, _⟩ := full_sums π H C a b hH hC ha hb excl exh q hq0 hq1 L1 L2 L3 L4 L5 L6 L7 L8
   exact ⟨e3, e4, e5⟩
 
-/-- **(C2)**, Appendix C, source line 1320:
+/-- **(C2)**, Appendix C of an earlier draft, source line 1320:
     ```
     \prsb(H\mid C)=\half\ \text{ iff }\ q=1.
     ``` -/
@@ -958,7 +961,7 @@ theorem displayC2 : π.cond H C = 1/2 ↔ q = 1 := by
   obtain ⟨_, _, _, e4, _⟩ := full_sums π H C a b hH hC ha hb excl exh q hq0 hq1 L1 L2 L3 L4 L5 L6 L7 L8
   rw [e4]; exact arithC2 q hq0
 
-/-- **(C3)**, Appendix C, source lines 1325-1330:
+/-- **(C3)**, Appendix C of an earlier draft, source lines 1325-1330:
     ```
     \prsb(\hear{M})=\frac{2+q}{3},\quad
     \prsb(H\mid\hear{M})=\frac{q}{2+q}\qquad
@@ -987,7 +990,7 @@ theorem displayC3_justification :
 
 end FullMeasure
 
-/-! ### (24) and (23) from the construction (fair urn), and your values beside (22) -/
+/-! ### (20) and (19) from the construction (fair urn), and your values beside (18) -/
 
 theorem bounds_half (c : K) (h : c = 1/2) : 0 < c ∧ c ≤ 1 := by subst h; exact ⟨by grind, by grind⟩
 
@@ -1032,7 +1035,7 @@ include hH hC coin ball indep hH' hC' ha hb excl exh hq0 hq1 qa con1 con2 con3 c
   con7 con8
 
 omit hH' hC' in
-/-- **(24)**, section 10, source lines 1155-1161:
+/-- **(20)**, section 10, source lines 1155-1161:
     ```
     \prsb(\ea\wedge H\wedge C)&=\prsb(\ea\wedge\lnot H\wedge C)=\prsb(\ea\wedge\lnot H\wedge\lnot C)=\tfrac{q}{3}\\
     \prsb(\eb\wedge H\wedge\lnot C)&=\prsb(\eb\wedge\lnot H\wedge C)=\prsb(\eb\wedge\lnot H\wedge\lnot C)=\tfrac{1-q}{3}\\
@@ -1051,7 +1054,7 @@ theorem display24 (fair : c = 1/2) :
     ha hb excl exh q hq0 hq1 qa con1 con2 con3 con4 con5 con6 con7 con8 (bounds_half c fair).1 (bounds_half c fair).2
   exact arith24 _ _ _ _ _ _ _ _ q c fair l1 l2 l3 l4 l5 l6 l7 l8
 
-/-- **(23)** from the construction: (24) and then its sums. -/
+/-- **(19)** from the construction: (20) and then its sums. -/
 theorem display23 (fair : c = 1/2) : π.P H' = 1/3 ∧ π.P C' = (1+q)/3 := by
   obtain ⟨L1, L2, L3, L4, L5, L6, L7, L8⟩ := display24 Pr H C hH hC c coin ball indep π H' C' a b
     ha hb excl exh q hq0 hq1 qa con1 con2 con3 con4 con5 con6 con7 con8 fair
@@ -1059,7 +1062,7 @@ theorem display23 (fair : c = 1/2) : π.P H' = 1/3 ∧ π.P C' = (1+q)/3 := by
     (lt_le _ _ hq1) L1 L2 L3 L4 L5 L6 L7 L8
   exact ⟨e1.trans e2, e3⟩
 
-/-- **(22)**, second line, section 8.5, source line 1061:
+/-- **(18)**, second line, section 8.5, source line 1061:
     ```
     \prsb(C)=\tfrac{99}{100}\qquad \prsb(H\mid\ea)=\tfrac{99}{199}\qquad \prsb(H\mid\eb)=\tfrac{1}{101}.
     ```
@@ -1141,20 +1144,20 @@ variable {Ω : Type} (lam : Measure K Ω) (H C a b : Ω → Prop)
   (l8 : lam.P (fun ω => b ω ∧ ¬ H ω ∧ ¬ C ω) = 1/8)
 include hH hC ha hb excl exh l1 l6 l3 l4 l7 l8
 
-/-- **(15)** is the definition of `λ` (the hypotheses `l1` to `l8` of this section), source lines
+/-- **(15 of Draft 3)** is the definition of `λ` (the hypotheses `l1` to `l8` of this section), source lines
     844-848:
     ```
     \lambda(\ea\wedge H\wedge C)&=\lambda(\eb\wedge H\wedge\lnot C)=\quarter\\
     \lambda(\ea\wedge\lnot H\wedge C)&=\lambda(\ea\wedge\lnot H\wedge\lnot C)=\lambda(\eb\wedge\lnot H\wedge C)=\lambda(\eb\wedge\lnot H\wedge\lnot C)=\eighth.
     ```
-    **(16)**, section 7.2, source lines 851-855:
+    **(16 of Draft 3)**, section 7.2, source lines 851-855:
     ```
     \lambda(H)=\lambda(C)=\half\qquad \lambda(\ea)=\lambda(\eb)=\half\qquad
     \lambda(H\mid \ea)=\lambda(H\mid \eb)=\half\qquad
     \lambda(H\mid \ea\wedge C)=\twothirds.
     ```
-    "These values are sums of probabilities of the combinations in (15) and ratios of such sums."
-    Choice: `λ` is any standard measure with the six values of (15), with `a`, `b` exclusive and
+    "These values are sums of probabilities of the combinations in (15 of Draft 3) and ratios of such sums."
+    Choice: `λ` is any standard measure with the six values of (15 of Draft 3), with `a`, `b` exclusive and
     exhaustive as sets; the two other combinations get 0 because the six sum to 1. -/
 theorem display16 :
     lam.P H = 1/2 ∧ lam.P C = 1/2 ∧ lam.P a = 1/2 ∧ lam.P b = 1/2 ∧
@@ -1215,7 +1218,7 @@ variable {Ω : Type} (κ : Measure K Ω) (H C a b : Ω → Prop)
   (q3 : κ.P (fun ω => ¬ H ω ∧ C ω) = 1/4) (q4 : κ.P (fun ω => ¬ H ω ∧ ¬ C ω) = 1/4)
 include hH hC ha hb excl exh only_a only_b q1 q2 q3 q4
 
-/-- **(17)**, section 7.2, source lines 862-865:
+/-- **(17 of Draft 3)**, section 7.2, source lines 862-865:
     ```
     \kappa(H\wedge C)=\kappa(H\wedge\lnot C)=\kappa(\lnot H\wedge C)=\kappa(\lnot H\wedge\lnot C)=\quarter,\text{ and so }
     \kappa(H\wedge \ea)=\kappa(H\wedge \eb)=\quarter.
@@ -1229,7 +1232,7 @@ theorem display17 : κ.P (fun ω => H ω ∧ a ω) = 1/4 ∧ κ.P (fun ω => H �
     (P_HnC κ ha hb hH hC excl exh) (P_Ha κ ha hb hH hC excl exh) (P_Hb κ ha hb hH hC excl exh)
     only_b only_a q1 q2
 
-/-- The sentence after (17), source line 867: if `κ` also gave heads 1/3 in each cell, `κ(a)` and
+/-- The sentence after (17 of Draft 3), source line 867: if `κ` also gave heads 1/3 in each cell, `κ(a)` and
     `κ(b)` would both be 3/4, and they must sum to 1: no such `κ`. -/
 theorem display17_no_third (t1 : κ.cond H a = 1/3) (t2 : κ.cond H b = 1/3) : False := by
   obtain ⟨e1, e2⟩ := display17 κ H C a b hH hC ha hb excl exh only_a only_b q1 q2 q3 q4
@@ -1238,7 +1241,7 @@ theorem display17_no_third (t1 : κ.cond H a = 1/3) (t2 : κ.cond H b = 1/3) : F
 
 end Kappa17
 
-/-! ### (18), (19): self-sampling with `N` outsiders -/
+/-! ### (15), (19 of Draft 3): self-sampling with `N` outsiders -/
 
 /-- The rule's share of a heads waking, `1/[4(N+1)]`, and of a tails waking, `1/[4(N+2)]`
     (source line 881), and their total over the six wakings, by which `μ_N` renormalizes. -/
@@ -1312,7 +1315,7 @@ variable {Ω : Type} (μ : Measure K Ω) (H C a b : Ω → Prop)
   (w8 : μ.P (fun ω => b ω ∧ ¬ H ω ∧ ¬ C ω) = ssT N / ssZ N)
 include hH hC ha hb excl exh w1 w6 w3 w4 w7 w8
 
-/-- **(18)**, section 7.3, source lines 883-885:
+/-- **(15)**, section 7.3, source lines 883-885:
     ```
     \mu_N(H)=\frac{2/(N+1)}{2/(N+1)+4/(N+2)}=\frac{N+2}{3N+4}\qquad
     \mu_N(H\mid \ea)=\mu_N(H\mid \eb)=\frac{N+2}{3N+4}
@@ -1353,7 +1356,7 @@ theorem display18_M :
 
 end Outsiders
 
-/-- **(19)**, section 7.3, source lines 888-890:
+/-- **(19 of Draft 3)**, section 7.3, source lines 888-890:
     ```
     \frac{N+2}{3N+4}-\third=\frac{2}{3(3N+4)}>0.
     ```
@@ -1366,7 +1369,7 @@ theorem display19 (N : Nat) :
 theorem display19_values : ((0:Nat):K) = 0 ∧ ((0:K)+2)/(3*0+4) = 1/2 ∧
     ((2:K)+2)/(3*2+4) = 2/5 := by grind
 
-/-- (19) applied (source line 892): at every finite `N`, `μ_N(H | a)` differs from
+/-- (19 of Draft 3) applied (source line 892): at every finite `N`, `μ_N(H | a)` differs from
     `Pr(H | [M]) = 1/3`, the value the construction requires. -/
 theorem display19_differs {Ω : Type} (μ : Measure K Ω) (H C a b : Ω → Prop)
     (hH : μ.ev H) (hC : μ.ev C) (ha : μ.ev a) (hb : μ.ev b)
@@ -1381,7 +1384,7 @@ theorem display19_differs {Ω : Type} (μ : Measure K Ω) (H C a b : Ω → Prop
   obtain ⟨_, _, e, _⟩ := display18 μ H C a b hH hC ha hb excl exh N w1 w6 w3 w4 w7 w8
   rw [e]; exact arith19ne _ (natcast_nonneg (K := K) N)
 
-/-! ### (20): the Doomsday division -/
+/-! ### (16): the Doomsday division -/
 
 theorem arith20 (pS pL π pSr pLr NS NL : K) (hS : 0 < pS) (hL : 0 < pL) (hr : π ≠ 0)
     (hNS : 0 < NS) (hNL : 0 < NL) (cS : pSr / pS = 1/NS) (cL : pLr / pL = 1/NL) :
@@ -1397,7 +1400,7 @@ theorem arith20b (pS pL NS NL : K) (hS : 0 < pS) (hL : 0 < pL) (hNS : 0 < NS) (l
   have h3 : 0 < (pS / pL) * (NL / NS - 1) := kmul_pos h1 (by grind)
   grind
 
-/-- **(20)**, section 7.3, source lines 903-905:
+/-- **(16)**, section 7.3, source lines 903-905:
     ```
     \frac{\mu(S\mid r)}{\mu(L\mid r)}=\frac{\mu(S)}{\mu(L)}\cdot\frac{N_L}{N_S}
     ```
@@ -1418,7 +1421,7 @@ theorem display20 {Ω : Type} (μ : Measure K Ω) (S L r : Ω → Prop) (NS NL :
   refine ⟨k, fun lt => ?_⟩
   rw [k]; exact arith20b _ _ _ _ hS hL hNS lt
 
-/-! ### (21): the temporal prior -/
+/-! ### (17): the temporal prior -/
 
 theorem arith21 (pH pD pHD pHnD pnD pnDnH pW pHW ρ : K) (coin : pH = 1/2) (hD : pD = ρ)
     (indep : pHD / pD = pH) (s1 : pH = pHD + pHnD) (s2 : pnD = pHnD + pnDnH) (cc : pD + pnD = 1)
@@ -1426,7 +1429,7 @@ theorem arith21 (pH pD pHD pHnD pnD pnDnH pW pHW ρ : K) (coin : pH = 1/2) (hD :
     pHW = ρ * (1/2) ∧ pW = ρ + (1-ρ)/2 ∧ pHW / pW = (ρ/2)/(ρ + (1-ρ)/2) ∧
     (ρ/2)/(ρ + (1-ρ)/2) = ρ/(1+ρ) ∧ (ρ/(1+ρ) = 1/3 ↔ ρ = 1/2) := by grind
 
-/-- **(21)**, section 7.5, source lines 930-933:
+/-- **(17)**, section 7.5, source lines 930-933:
     ```
     \mu_\rho(H\mid W)=\frac{\rho/2}{\rho+(1-\rho)/2}=\frac{\rho}{1+\rho}\qquad
     \mu_\rho(H\mid W)=\third\ \text{ iff }\ \rho=\half.
@@ -1461,7 +1464,7 @@ theorem display21_uneven (c ρ : K) (hs0 : 0 ≤ ρ*c + (1-ρ)*(1-c)) :
   refine ⟨?_, fun h1 h2 => by subst h1; subst h2; grind⟩
   exact (arith21a c ρ _ rfl hs0).trans (arith21b c ρ _ rfl)
 
-/-! ### (22): the measure `ν` that gives the six wakings the same probability -/
+/-! ### (18): the measure `ν` that gives the six wakings the same probability -/
 
 theorem arith22nu (pC pHa pa pHb pb x1 x2 x3 x4 x5 x6 x7 x8 : K)
     (sC : pC = x1 + 0 + x3 + 0 + x5 + 0 + x7 + 0) (sHa : pHa = x1 + x2 + 0 + 0 + 0 + 0 + 0 + 0)
@@ -1471,11 +1474,11 @@ theorem arith22nu (pC pHa pa pHb pb x1 x2 x3 x4 x5 x6 x7 x8 : K)
     (h8 : x8 = 1/6) (z2 : x2 = 0) (z5 : x5 = 0) :
     pC = 1/2 ∧ pHa / pa = 1/3 ∧ pHb / pb = 1/3 := by grind
 
-/-- **(22)**, first line, section 8.5, source line 1060:
+/-- **(18)**, first line, section 8.5, source line 1060:
     ```
     \nu(C)=\half\qquad \nu(H\mid\ea)=\third\qquad \nu(H\mid\eb)=\third\\
     ```
-    Choice: `ν` is any standard measure giving the six wakings (the six lines of (24)) 1/6 each;
+    Choice: `ν` is any standard measure giving the six wakings (the six lines of (20)) 1/6 each;
     `a`, `b` exclusive and exhaustive as sets. Your values beside it: `display22_yours`. -/
 theorem display22_nu {Ω : Type} (ν : Measure K Ω) (H C a b : Ω → Prop)
     (hH : ν.ev H) (hC : ν.ev C) (ha : ν.ev a) (hb : ν.ev b)
@@ -1547,7 +1550,7 @@ theorem display7_contradicts_five {Ω : Type} (π : Measure K Ω) (H buy sell : 
   arith7c g _ (π.sure_thing_cells hH hbuy hsell pos1 pos2 gb gs (π.part_and excl)
     (π.part_or exh)) price hg1 five
 
-/-! ## (25), and Sure Thing for a finite partition of `n` cells (end of section 1.3) -/
+/-! ## (21), and Sure Thing for a finite partition of `n` cells (end of section 1.3) -/
 
 /-- The disjunction of a list of events. -/
 def orL {Ω : Type} : List (Ω → Prop) → Ω → Prop
@@ -1626,7 +1629,7 @@ theorem prod_orL {X : Ω → Prop} (hX : m.ev X) (r : K) (Bs : List (Ω → Prop
 
 end Measure
 
-/-- **(25)**, section 11 (beyond measure), source lines 1202-1205:
+/-- **(21)**, section 11 (beyond measure), source lines 1202-1205:
     ```
     \prsb(X\wedge B_i)=r\,\prsb(B_i)\text{ for every cell }B_i\text{ of a finite partition}\ \models\
     \prsb(X)=\sum_i r\,\prsb(B_i)=r.
@@ -1652,7 +1655,7 @@ theorem display25 {Ω : Type} (m : Measure K Ω) {X : Ω → Prop} (hX : m.ev X)
 
 /-- **Sure Thing for a finite partition** (section 1.3, source line 263):
     "for a finite partition `B₁, …, Bₙ`: `π(X | Bᵢ) = r` for every `i` ⊨ `π(X) = r`."
-    Choice: as in (25); each conditional probability is defined, `π(Bᵢ) ≠ 0`. -/
+    Choice: as in (21); each conditional probability is defined, `π(Bᵢ) ≠ 0`. -/
 theorem sure_thing_n {Ω : Type} (m : Measure K Ω) {X : Ω → Prop} (hX : m.ev X) (r : K)
     (Bs : List (Ω → Prop)) (hBs : ∀ B ∈ Bs, m.ev B)
     (disj : List.Pairwise (fun A B => ∀ ω, ¬ (A ω ∧ B ω)) Bs) (exhaust : m.P (orL Bs) = 1)
@@ -1874,7 +1877,7 @@ theorem subdivision_lemma (X E : Ω → Prop) (hE : m.P E ≠ 0) :
   · exact arithScale s _ _ (by grind) hE
   · exact arithScale (1 - s) _ _ (by grind) hE
 
-/-- **(S3), which is (B).** Let `later` be any standard measure on the expanded algebra in which
+/-- **(S2), which is (B).** Let `later` be any standard measure on the expanded algebra in which
     `E` is certain and each of the two cells of `E` has, for `X`, the ratio it is defined with
     (the ratio of the subdivision lemma). Then the unconditional probability of `X` in `later`
     is `π(X | E)`, the conditional probability in the first measure. -/
@@ -1913,7 +1916,8 @@ end Measure
 end Conditionalization
 
 
-/-- **(S5)**, section 5.1, source lines 583-587:
+/-- **(B) for a partition of `n` cells**, not a step in the paper as it now stands ((S5) of the drafts
+    up to 28 Dec 2026, whose (S3) is now (S2)), source lines 583-587 there:
     ```
     \text{For a partition }E_{1},\dots,E_{n}\text{ of positive probability, }n\text{ suppositions in place of two:}\\
     \text{if }E_{i}\text{ then }c_{i}\text{: }\prsb(X\mid E_{i})=c_{i}\text{, and with }E_{i}\text{ learned, }\prsb_{+}(X)=c_{i}\text{, each }i.
@@ -1922,7 +1926,7 @@ end Conditionalization
     it, and (S2) and (S3) for each."
     Choice: `c_i` is `π(X | E_i)` (the definition in the display); the partition is a list of
     events exclusive as sets and exhaustive in the measure, each with positive value; "with `E_i`
-    learned, `Pr_+(X) = c_i`" is read as (S3) is read in YourProof.lean: any later measure on the
+    learned, `Pr_+(X) = c_i`" is read as (S2) is read in YourProof.lean: any later measure on the
     expanded algebra in which `E_i` is certain and its two cells have the ratios they are defined
     with. -/
 theorem displayS5 {Ω : Type} (m : Measure K Ω) (X : Ω → Prop) (Es : List (Ω → Prop))
@@ -2195,8 +2199,8 @@ theorem modelC_tag_swap :
 
 end ModelC
 
-/-! ## Addendum 22 Nov (audit of statements): (14) as the paper derives it, (22) with A = B = 1/3
-    derived, the uneven urn of section 7.5 with a measure, the limit of (19), footnote values,
+/-! ## Addendum 22 Nov (audit of statements): (14) as the paper derives it, (18) with A = B = 1/3
+    derived, the uneven urn of section 7.5 with a measure, the limit of (19 of Draft 3), footnote values,
     and the gas stations of section 6.1 -/
 
 theorem bounds_99_lt (c : K) (h : c = 99/100) : 0 < c ∧ c < 1 := by
@@ -2239,7 +2243,7 @@ theorem display14_every_urn (hc0 : 0 < c) (hc1 : c < 1) (d e : Ω' → Prop)
       exh q hq0 hq1 qa con1 con2 con3 con4 con5 con6 con7 con8 hc0 hc1 d e hd he dpos epos
       de_and de_or cond_d cond_e).2.1).1
 
-/-- **(22), second line, with `A = B = 1/3` derived**, audit F3. The same conclusions as
+/-- **(18), second line, with `A = B = 1/3` derived**, audit F3. The same conclusions as
     `display22_yours`, with the hypotheses of `tag_swap_by_second_partition` (cells `d`, `e`) in
     place of `hAB`. -/
 theorem display22_by_second_partition (c99 : c = 99/100) (d e : Ω' → Prop)
@@ -2276,7 +2280,7 @@ theorem Measure.certain_gives_ratio {Ω : Type} (m : Measure K Ω) {X E : Ω →
   unfold Measure.cond at ratio
   exact arithEdge _ _ _ _ _ _ s cc E_certain n p ratio
 
-/-- **(14) with `C` certain**, audit F2 part (ii): step (S3) at the edge applied to the ball.
+/-- **(14) with `C` certain**, step (S2) at the edge applied to the ball.
     "With `C` certain the case is the one with Monday balls only" (line 756): any standard
     measure in which `C` is certain and heads has, given `C`, the ratio 1/3 gives heads 1/3. -/
 theorem display14_C_certain {Ω : Type} (π : Measure K Ω) (H C : Ω → Prop) (hH : π.ev H)
@@ -2362,7 +2366,7 @@ theorem display21_uneven_measure {Ω : Type} (μ : Measure K Ω) (H C D : Ω →
   unfold Measure.cond
   exact arith21u2 _ _ _ hs0 e1 e2
 
-/-! ### Item 7: the limit of (19), and footnote values of sections 5.1 and 5.3 -/
+/-! ### Item 7: the limit of (19 of Draft 3), and values from two footnotes of earlier drafts -/
 
 /-! ### Section 6.1: Schell(ing)'s gas stations, the manifesto's measure as a finite model -/
 

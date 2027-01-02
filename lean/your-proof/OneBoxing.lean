@@ -1,5 +1,8 @@
 /-
-  Section 4.1 of the paper "Your proof": one-boxing without evidential decision theory.
+  Lean 4 check for section 4.1 of the paper "Your proof, here and now": one-boxing without evidential decision
+  theory. The same proof is section 2 of the paper "Unboxing one-boxing", and this is the same file.
+  Two things in it are only in that paper: the display -w P - 1000 (the theorem `one_in_hand`) and
+  the counts of halvings (one, two, ten). Halving is one way to bring the weight down.
 
   What is checked here is the skeleton of that section: the arithmetic, and the structure of the
   rules it describes. Each theorem carries, in its comment, the sentence of the paper it states.
@@ -8,11 +11,8 @@
     - that anyone who gives a reason to one-box is thereby following a rule that takes the
       arrangement into account (the section's argument from the boxes "arranged for someone who
       failed to show up");
-    - that the arranger can act on any rule whatever, a coin included ("So he knows the coin").
+    - that the punishing predictor can act on any rule whatever, a coin included ("So he predicts the coin").
       The case is described that way; the theorems below take the description as given.
-
-  Updated 26 Nov 2026 for Draft 2 of the paper: the paragraph on the mixture of the two rules
-  (why the weight comes down, halving as an example, where it settles, the weight going to 0).
 
   Checked with Lean 4.36.0, using nothing beyond Lean's own library:  lean OneBoxing.lean
   A run with no error means every theorem below is accepted. The lines printed at the end name
@@ -35,12 +35,12 @@ def payoff (full : Bool) : Act → Nat
   | .one => if full then 1000000 else 0
   | .two => (if full then 1000000 else 0) + 1000
 
-/-- "choosing two boxes is a thousand more whatever the opaque box holds". -/
+/-- "a thousand more, however the boxes were arranged". -/
 theorem two_is_a_thousand_more (full : Bool) : payoff full .two = payoff full .one + 1000 := by
   cases full <;> rfl
 
-/-! ### The arranger: "the opaque box holds the million iff you act against what your rule
-    recommends" -/
+/-! ### The punishing predictor: "The opaque box holds the million if and only if
+    your choice is not what the rule recommends" -/
 
 /-- The opaque box is full exactly when the act goes against the recommendation. -/
 def arranged (recommended act : Act) : Bool := decide (act ≠ recommended)
@@ -48,10 +48,10 @@ def arranged (recommended act : Act) : Bool := decide (act ≠ recommended)
 /-- What an act gets, with the recommendation in hand. -/
 def gets (recommended act : Act) : Nat := payoff (arranged recommended act) act
 
-/-- "Decide to take one, and there is a million and a thousand in taking two." -/
+/-- "Conclude 'one', and there is a million and a thousand in taking two." -/
 theorem decide_one : gets .one .two = 1001000 ∧ gets .one .one = 0 := by decide
 
-/-- "Decide to take two, and there is a million in taking one." -/
+/-- "Conclude 'two', and there is a million in taking one." -/
 theorem decide_two : gets .two .one = 1000000 ∧ gets .two .two = 1000 := by decide
 
 /-- "Act against your identity and you are rich!": whatever is recommended, acting against the
@@ -64,15 +64,15 @@ theorem acting_against_gets_more : ∀ r : Act, gets r r < gets r (other r) := b
 def reconsider (recommended : Act) : Act :=
   if gets recommended .one > gets recommended .two then .one else .two
 
-/-- "each recommends the other": one goes to two, and two goes to one. -/
+/-- "each choice recommends the other": one goes to two, and two goes to one. -/
 theorem each_recommends_the_other : reconsider .one = .two ∧ reconsider .two = .one := by decide
 
-/-- "whatever the rule outputs is the thing the arranger has arranged against": reconsidered, a
+/-- "whatever the rule outputs is the thing the punishing predictor has arranged against": reconsidered, a
     recommendation always becomes the other act. -/
 theorem reconsider_is_the_other : ∀ r : Act, reconsider r = other r := by
   intro r; cases r <;> decide
 
-/-- "has no recommendation it can keep": no recommendation survives being reconsidered. -/
+/-- "It cannot recommend itself": no recommendation survives being reconsidered. -/
 theorem no_recommendation_it_can_keep : ∀ r : Act, reconsider r ≠ r := by
   intro r; cases r <;> decide
 
@@ -84,8 +84,8 @@ theorem no_recommendation_it_can_keep : ∀ r : Act, reconsider r ≠ r := by
 def twoBoxer (_recommended : Act) (full : Bool) : Act :=
   if payoff full .one > payoff full .two then .one else .two
 
-/-- "The two-boxer does, since choosing two boxes is a thousand more whatever the opaque box
-    holds": whatever was recommended and whatever the box holds, the rule gives two boxes. -/
+/-- "It does not refer to itself or to the other rule for its recommendation. It refers to a
+    thousand more, however the boxes were arranged": whatever was recommended and whatever the box holds, the rule gives two boxes. -/
 theorem two_boxes_however_arranged : ∀ (r : Act) (full : Bool), twoBoxer r full = .two := by
   intro r full; cases r <;> cases full <;> decide
 
@@ -94,7 +94,7 @@ theorem two_boxes_however_arranged : ∀ (r : Act) (full : Bool), twoBoxer r ful
 theorem two_boxing_recommends_itself : ∀ full : Bool, twoBoxer .two full = .two :=
   fun full => two_boxes_however_arranged .two full
 
-/-- "The only rule with a recommendation it can keep is ... two boxes, however the boxes were
+/-- "The only rule with a recommendation it can keep here is ... two boxes, however the boxes were
     arranged": of the two rules, the two-boxer's keeps a recommendation and the rule that takes
     the arrangement into account keeps none. -/
 theorem only_two_boxing_is_kept :
@@ -111,7 +111,7 @@ theorem liar (a : Prop) : ¬ (a ↔ ¬ a) :=
   fun h => have na : ¬ a := fun ha => h.mp ha ha; na (h.mpr na)
 
 /-- "`the sentence below is false' and, under it, `the sentence above is true'": the two cannot
-    both be as they say. This is what "each rule recommending the other" would be. -/
+    both be as they say. This is what two rules, each recommending the other, would be. -/
 theorem liar_pair (a b : Prop) : ¬ ((a ↔ ¬ b) ∧ (b ↔ a)) :=
   fun ⟨h1, h2⟩ => liar a ⟨fun ha hb => h1.mp ha (h2.mpr hb), fun na => h1.mpr (fun hb => na (h2.mp hb))⟩
 
@@ -126,28 +126,26 @@ theorem gideon (wins irrational : Prop) (rule : wins ↔ irrational) (hence : wi
   ⟨fun w => hence w (rule.mp w), fun i => hence (rule.mpr i) i⟩
 
 /-! ### The mixture of the two rules: "you take one box as long as w times the prize is above
-    the thousand. But a recommendation of one box is what the arranger has arranged against, as
-    above, so the mixture cannot keep it, and the weight on the one-boxing rule has to come down.
-    Halving is one way to bring it down, taken here as an example." -/
+    the thousand" and "So at any weight w above zero, a prize above 1000/w has the rule give one box and be
+    punished." Halving the weight is the paper's example of bringing it down. -/
 
 /-- With a weight `w` on the one-boxing rule, the mixture says one box iff `w` times the prize is
     above the thousand. -/
 def mixtureOneBox (w prize : Rat) : Prop := w * prize > 1000
 
-/-- "With the full weight kept on the one-boxing rule ... at any prize above the thousand": at
-    weight 1 the mixture says one box. -/
+/-- "Start with all the weight on the one-boxing rule, w = 1 ... Any prize above the thousand is
+    enough": at weight 1 the mixture says one box. -/
 theorem full_weight_says_one_box (prize : Rat) (h : 1000 < prize) : mixtureOneBox 1 prize := by
   unfold mixtureOneBox; grind
 
-/-- "... it never settles ...: each act recommends the other, as above. That is what it is to act
-    in accordance with the liar." Reconsidered any number of times, the recommendation is never
+/-- "each choice recommends the other, as above ... The deliberation can never end." Reconsidered any number of times, the recommendation is never
     the one it was a step before. -/
 theorem full_weight_never_settles (n : Nat) (r : Act) :
     Nat.repeat reconsider (n + 1) r ≠ Nat.repeat reconsider n r :=
   no_recommendation_it_can_keep (Nat.repeat reconsider n r)
 
-/-- "... it settles on two boxes, with the weight on the one-boxing rule at most a thousand over
-    the prize, however the weight is brought down": whatever the weight, the mixture says two
+/-- "Bring the weight down to meet that prize, to at most a thousand over it, and the rule settles,
+    but only on two boxes": whatever the weight, the mixture says two
     boxes exactly when the weight times the prize is at most the thousand. -/
 theorem settles_iff (w prize : Rat) : ¬ mixtureOneBox w prize ↔ w * prize ≤ 1000 := by
   unfold mixtureOneBox; constructor <;> intro h <;> grind
@@ -175,13 +173,21 @@ theorem at_most_a_thousand_over_the_prize (w prize : Rat) (hp : 0 < prize) :
     rw [h2] at h1
     exact h1
 
+/-- "At a stage of deliberation where the rule recommends `one', the weighted sum for one box, less
+    that for two, is -w P - 1000", where `P`
+    is the prize: the box then holds it iff you take two. The one-boxing rule, at weight `w`, has
+    nothing for one box and `P + 1000` for two. The two-boxing rule, at `1 - w`, has two boxes a
+    thousand ahead. -/
+theorem one_in_hand (w P : Rat) :
+    w * (0 - (P + 1000)) + (1 - w) * (0 - 1000) = -(w * P) - 1000 := by grind
+
 /-- Halving as the example. After `k` halvings of a weight that starts at 1, you still take one
     box iff the prize is above a thousand times 2 to the k (that is, `prize / 2^k > 1000`). -/
 def stillOneBox (prize k : Nat) : Prop := prize > 1000 * 2 ^ k
 
 instance (prize k : Nat) : Decidable (stillOneBox prize k) := by unfold stillOneBox; infer_instance
 
-/-- "one at two thousand, two at four thousand, ten at a million": the halving at which the act
+/-- "a prize of two thousand takes one halving, four thousand two, a million ten": the halving at which the act
     settles, and that it has not settled one halving earlier. -/
 theorem iterations :
     (stillOneBox 2000 0 ∧ ¬ stillOneBox 2000 1) ∧
@@ -198,7 +204,7 @@ theorem iterations_any_weight (w : Rat) (h1 : 64/125 < w) (h2 : w ≤ 1) :
     (w / 512 * 1000000 > 1000 ∧ ¬ (w / 1024 * 1000000 > 1000)) := by
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> grind
 
-/-- "The number of iterations ... grows with the prize": a prize that is still above the line
+/-- The number of halvings grows with the prize: a prize that is still above the line
     after `k + 1` halvings is above it after `k`. -/
 theorem later_needs_more (prize k : Nat) : stillOneBox prize (k + 1) → stillOneBox prize k := by
   unfold stillOneBox
@@ -207,7 +213,7 @@ theorem later_needs_more (prize k : Nat) : stillOneBox prize (k + 1) → stillOn
     rw [Nat.pow_succ]; omega
   omega
 
-/-- "With the iterated mixture, at any given prize it settles on two boxes": at every prize some
+/-- With the weight halved each time, the rule settles on two boxes at any given prize: at every prize some
     number of halvings has two boxes. -/
 theorem halving_settles (prize : Nat) : ∃ k : Nat, ¬ stillOneBox prize k := by
   refine ⟨prize, ?_⟩
@@ -224,7 +230,7 @@ theorem stays_settled (prize k : Nat) : ¬ stillOneBox prize k → ¬ stillOneBo
 theorem never_settles : ∀ k : Nat, ∃ prize : Nat, stillOneBox prize k :=
   fun k => ⟨1000 * 2 ^ k + 1, Nat.lt_succ_self _⟩
 
-/-- "... but it tends to two-boxing the whole way: the weight on the one-boxing rule goes to 0":
+/-- "the weight on the one-boxing rule goes to 0: it tends to two-boxing the whole way":
     for every `k` there is a prize at which every halving with two boxes comes after `k`, so the
     weight at which it settles, 1 over 2 to that number, is below 1 over 2 to the `k`. -/
 theorem weight_goes_to_zero : ∀ k : Nat, ∃ prize : Nat, ∀ j : Nat, ¬ stillOneBox prize j → k < j := by
@@ -277,3 +283,4 @@ end OneBoxing
 #print axioms OneBoxing.weight_goes_to_zero
 #print axioms OneBoxing.every_chance_is_a_loss
 #print axioms OneBoxing.the_weight_is_zero
+#print axioms OneBoxing.one_in_hand

@@ -1,13 +1,16 @@
 /-
-  A Lean 4 check of the proofs in the paper "Your proof".
+  A Lean 4 check of the proofs in the paper "Your proof, here and now".
 
   Contents:
     1. The Sure Thing theorem, for any finitely additive probability measure on any algebra of
        events (two cells; and two cells that partition the measure, at any ratio).
     2. The main proof, steps (1) to (5), and the whole proof as one statement.
-    3. Section 5.1: the subdivision lemma, (S1), (S3) which is (B), and (S4).
-    4. Section 5.3: Jeffrey's rule (J) as a measure, and its conflict with the proved value.
-    5. Models: the sets of Appendix B, and a four-point case for section 5.3. They show that
+    3. Section 5.1: the subdivision lemma, (S1), and (S2), which is (B). Also total probability,
+       which the paper does not use as a step.
+    4. Jeffrey's rule (J) as a measure, and its conflict with the proved value. This part is
+       not in the paper as it now
+       stands. It was section 5.3 of the drafts up to 28 Dec 2026, and quotes in it are from there.
+    5. Models: the sets of Appendix B, and a four-point case for part 4. They show that
        the conditions of the theorems can all be met.
 
   Checked with Lean 4.36.0, using nothing beyond Lean's own library:  lean YourProof.lean
@@ -146,7 +149,7 @@ theorem P_false : m.P (fun _ => False) = 0 := by
 
 /-- **Sure Thing over two cells that partition the measure**, at any ratio `r`:
     if `π(X | a) = π(X | b) = r`, `π(a ∧ b) = 0` and `π(a ∨ b) = 1`, then `π(X) = r`.
-    Step (5) of the main proof is this at `r = 1/3`. Step (S3) of section 5.1 is this in the
+    Step (5) of the main proof is this at `r = 1/3`. Step (S2) of section 5.1 is this in the
     later measure. -/
 theorem sure_thing_cells {X a b : Ω → Prop} {r : Rat} (hX : m.ev X) (ha : m.ev a) (hb : m.ev b)
     (a_pos : m.P a ≠ 0) (b_pos : m.P b ≠ 0)
@@ -191,7 +194,7 @@ theorem sure_thing_cells {X a b : Ω → Prop} {r : Rat} (hX : m.ev X) (ha : m.e
   exact arithCells _ _ _ _ _ _ _ _ _ _ _ _ _ _ s1 s2 s3 s4 s5 n1 p1 s6 n2 p2 a_pos b_pos ra rb
     h_and h_or
 
-/-- **(S4), second half: total probability.** `π(X) = π(E) π(X | E) + π(¬E) π(X | ¬E)`. -/
+/-- **Total probability** (not a step in the paper). `π(X) = π(E) π(X | E) + π(¬E) π(X | ¬E)`. -/
 theorem total_probability {X E : Ω → Prop} (hX : m.ev X) (hE : m.ev E)
     (hE0 : m.P E ≠ 0) (hE1 : m.P (fun ω => ¬ E ω) ≠ 0) :
     m.P X = m.P E * m.cond X E + m.P (fun ω => ¬ E ω) * m.cond X (fun ω => ¬ E ω) := by
@@ -228,7 +231,7 @@ theorem sure_thing_within {X E a1 a2 : Ω → Prop} {c : Rat} (hX : m.ev X)
   rw [e, pXE, pE]
   exact arithWithin _ _ _ _ _ r1 r2 q1 q2
 
-/-- **(S3) at the edge, where the one cell is all of `E`.** In any measure in which `E` is
+/-- **(S2) at the edge, where the one cell is all of `E`.** In any measure in which `E` is
     certain and `X` has the ratio `c` given `E`, the unconditional probability of `X` is `c`. -/
 theorem certain_gives_ratio {X E : Ω → Prop} {c : Rat} (hX : m.ev X) (hE : m.ev E)
     (E_certain : m.P E = 1) (ratio : m.cond X E = c) : m.P X = c := by
@@ -451,7 +454,7 @@ theorem subdivision_lemma (X E : Ω → Prop) (hE : m.P E ≠ 0) :
   · exact arithScale s _ _ (by grind) hE
   · exact arithScale (1 - s) _ _ (by grind) hE
 
-/-- **(S3), which is (B).** Let `later` be any standard measure on the expanded algebra in which
+/-- **(S2), which is (B).** Let `later` be any standard measure on the expanded algebra in which
     `E` is certain and each of the two cells of `E` has, for `X`, the ratio it is defined with
     (the ratio of the subdivision lemma). Then the unconditional probability of `X` in `later`
     is `π(X | E)`, the conditional probability in the first measure. -/
@@ -489,7 +492,8 @@ end Measure
 
 end Conditionalization
 
-/-! ## Section 5.3 of the paper: Jeffrey's rule (J), and its conflict with the proved value -/
+/-! ## Jeffrey's rule (J), and its conflict with the proved value
+    Not in the paper as it now stands: section 5.3 of the drafts up to 28 Dec 2026 -/
 
 section Jeffrey
 
@@ -555,7 +559,7 @@ theorem or_and_split {A B E : Ω → Prop} (hA : m.ev A) (hB : m.ev B) (hE : m.e
       | inr y => exact ⟨Or.inr y.1, y.2⟩
   rw [e]; exact a
 
-/-- **Jeffrey's rule (J)**, as the paper states it: with the probability of `E` changed to `u`,
+/-- **Jeffrey's rule (J)**: with the probability of `E` changed to `u`,
     `P_j(X) = u P_i(X | E) + (1 - u) P_i(X | ¬E)`. It is a standard measure. -/
 def jeffrey (E : Ω → Prop) (hE : m.ev E) (hE0 : m.P E ≠ 0) (hE1 : m.P (fun ω => ¬ E ω) ≠ 0)
     (u : Rat) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) : Measure Ω where
@@ -604,7 +608,7 @@ theorem jeffrey_E : (m.jeffrey E hE hE0 hE1 u hu0 hu1).P E = u := by
       + (1 - u) * (m.P (fun ω => E ω ∧ ¬ E ω) / m.P (fun ω => ¬ E ω)) = u
   rw [e1, e2, m.P_false]; exact arithJu u _ _ hE0
 
-/-- (J) keeps the ratio inside `E` (the paper: "in the schema the values of the ratios in each
+/-- (J) keeps the ratio inside `E` (from the earlier draft: "in the schema the values of the ratios in each
     of the cells are kept constant"), when `u` is not 0. -/
 theorem jeffrey_keeps_ratio (X : Ω → Prop) (hu : u ≠ 0) :
     (m.jeffrey E hE hE0 hE1 u hu0 hu1).cond X E = m.cond X E := by
@@ -622,7 +626,7 @@ theorem jeffrey_keeps_ratio (X : Ω → Prop) (hu : u ≠ 0) :
   rw [e1, e2, e3, e4, m.P_false]; exact arithJratio u _ _ _ hu hE0
 
 /-- (J) keeps the ratio inside `¬E` as well, when `u` is not 1. With `jeffrey_keeps_ratio` this
-    is the paper's "the values of the ratios in each of the cells are kept constant". -/
+    is the earlier draft's "the values of the ratios in each of the cells are kept constant". -/
 theorem jeffrey_keeps_ratio_not (X : Ω → Prop) (hu : u ≠ 1) :
     (m.jeffrey E hE hE0 hE1 u hu0 hu1).cond X (fun ω => ¬ E ω) = m.cond X (fun ω => ¬ E ω) := by
   have e1 : (fun ω => (X ω ∧ ¬ E ω) ∧ E ω) = (fun (_ : Ω) => False) := by
@@ -639,7 +643,7 @@ theorem jeffrey_keeps_ratio_not (X : Ω → Prop) (hu : u ≠ 1) :
       = m.P (fun ω => X ω ∧ ¬ E ω) / m.P (fun ω => ¬ E ω)
   rw [e1, e2, e3, e4, m.P_false]; exact arithJratioNot u _ _ _ hu hE1
 
-/-- (J) at `u = 1` gives every event its conditional value given `E`. (The paper: "when `u = 1`
+/-- (J) at `u = 1` gives every event its conditional value given `E`. (The earlier draft: "when `u = 1`
     ... we have (B)".) -/
 theorem jeffrey_at_one (X : Ω → Prop) :
     (m.jeffrey E hE hE0 hE1 1 (by grind) (by grind)).P X = m.cond X E := by
@@ -694,7 +698,7 @@ theorem jeffrey_differs (x S : Ω → Prop) (hx : m.ev x) (hS : m.ev S)
   exact hne (arithOnlyAtHalf p hp0 h.symm)
 
 /-- **Whatever value (J) is given for `x`, it gives her saying it less than 1.**
-    (The paper: "it gives her saying it, which is certain, less than 1".) -/
+    (The earlier draft: "it gives her saying it, which is certain, less than 1".) -/
 theorem jeffrey_leaves_S_short (x S : Ω → Prop) (hx : m.ev x)
     (rel1 : m.cond S x = 9/10) (rel2 : m.cond S (fun ω => ¬ x ω) = 1/10)
     (h0 : m.P x ≠ 0) (h1 : m.P (fun ω => ¬ x ω) ≠ 0)
@@ -737,9 +741,9 @@ theorem not_both (Q : Measure Ω) (H R a1 a2 : Ω → Prop) (hH : Q.ev H)
   rw [Q.sure_thing_within hH ha1 ha2 cells excl pos1 pos2 r1 r2]
   grind
 
-/-! ### The conditions of (S3) can be met, and (B) with the definitions as one object -/
+/-! ### The conditions of (S2) can be met, and (B) with the definitions as one object -/
 
-/-- **The conditions of (S3) can be met**, for any measure and any `E` with `π(E)` and `π(¬E)`
+/-- **The conditions of (S2) can be met**, for any measure and any `E` with `π(E)` and `π(¬E)`
     not zero: the measure conditioned on `E` (the rule (J) at `u = 1`), subdivided, is a later
     measure in which `E` is certain, both cells of `E` have positive value, and each cell gives
     `X` the ratio it has in the first measure's subdivision. -/

@@ -20,3 +20,4 @@
 'OneBoxing.weight_goes_to_zero' depends on axioms: [propext, Quot.sound]
 'OneBoxing.every_chance_is_a_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneBoxing.the_weight_is_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBoxing.one_in_hand' depends on axioms: [propext, Classical.choice, Quot.sound]

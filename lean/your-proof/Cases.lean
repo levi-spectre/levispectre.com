@@ -1,5 +1,5 @@
 /-
-  The cases and the remaining sentences of the paper "Your proof", checked in Lean 4.36.0 with
+  The cases and the remaining sentences of the paper "Your proof, here and now", checked in Lean 4.36.0 with
   nothing beyond Lean's own library. Line numbers are those of the paper's LaTeX source of
   22 November 2026.
   Stand-alone: the `Measure` structure and the lemmas it needs are copied from YourProof.lean
@@ -14,6 +14,8 @@
   Where the paper describes a case with chances, the case is built as a finite model: a list of
   points with weights (`ind` is 1 on a true statement and 0 on a false one), and the values are
   computed on it.
+  Display numbers in these comments are those of Draft 4 of the paper (January 2027). A numbered
+  display of Draft 3 that Draft 4 does not number is cited as, for instance, (15 of Draft 3).
 -/
 
 set_option linter.unusedVariables false
@@ -331,7 +333,7 @@ theorem B2_sets :
     (the two tails points of each day), which is `< 1`; `π([M] | a) = 1`, `π([T] | b) = 1`;
     `π(a ∧ b) = 0`, `π(a ∨ b) = 1`, `π(a) = q`, `π(b) = 1 - q`.
     Existing: `piModel_values` (YourProof.lean) has `π(a) = q`, `π(b) = 1-q`, `π(a∧b) = 0`,
-    `π(a∨b) = 1`; repeated here so that the model has all of section 1.4 in one place. -/
+    `π(a∨b) = 1`; repeated here so that the model has all of it in one place. -/
 theorem sec1_on_model (q : Rat) (hq0 : 0 < q) (hq1 : q < 1) :
     (piModel q hq0 hq1).P (fun x => Mpt x ∨ Tpt x) = 1 ∧
     (piModel q hq0 hq1).P (fun x => Mpt x ∧ Tpt x) = 2/3 ∧
@@ -578,7 +580,7 @@ theorem gilad_box :
     probability of a heads toss is 0. You, not knowing which side you're on, are Beauty at a
     waking: 1/3."
     Source line 943 (section 7.5): "`ρ` ... is the probability `s` that your side is Monday's,
-    and with Monday balls only the room gives heads `s/(1+s)`, which is (21). The side was
+    and with Monday balls only the room gives heads `s/(1+s)`, which is (17). The side was
     assigned before the toss and nothing distinguishes you from your partner, so `s = 1/2`."
     Statement, at `c = 1` and side `Monday` with probability `σ`, `0 < σ < 1`: heads 1/2 on the
     `Monday` side, 0 on the `Tuesday` side, `σ/(1+σ)` in the room; at `σ = 1/2` that is 1/3. -/
@@ -603,7 +605,7 @@ theorem arith_sum_le (A B C D : Rat) (a : A ≤ B) (b : C ≤ D) (h : 2*(A + C) 
     well only on tails, so by ASSUM-1 `Pr([T] | [M]) = Pr(¬H | [M]) = (1/2)/(3/4) = 2/3`, tails
     2/3, heads 1/3. My second guess mirrors the first: `Pr([M] | [T]) = Pr(¬H | [T]) =
     (1/2)/(3/4) = 2/3`, tails 2/3, heads 1/3."
-    Source line 639 (section 5.1): "Of the four outcomes of the coin and the ball, a quarter
+    Source line 639 (section 5.1 of the drafts up to 28 Dec 2026): "Of the four outcomes of the coin and the ball, a quarter
     each, three have Monday's announcement and one of those has heads."
     Statement, on the recording's model of Appendix B: `[M] ∧ [T]` is tails as sets;
     `Pr(¬H ∧ [M]) = 1/2`, `Pr([M]) = 3/4`, `Pr([T] | [M]) = Pr(¬H | [M]) = 2/3`,
@@ -743,7 +745,8 @@ theorem edt_per_run :
 
 end EDT
 
-/-! ## Section 5.1: the peanut butter, the die, and the footnote on partitions -/
+/-! ## Section 5.1: the peanut butter and the die; and, from the drafts up to 28 Dec 2026, the skewed
+    die, the ratio 1/6 and the footnote on partitions -/
 
 section Bayes
 
@@ -842,7 +845,7 @@ def dX : Face × Bool → Prop := fun p => p.1 = .two
 def dE : Face × Bool → Prop := fun p => p.1 = .two ∨ p.1 = .four ∨ p.1 = .six
 def dF : Face × Bool → Prop := fun p => p.2 = true
 
-/-- **The skewed die, section 5.1**, source lines 593-595: "`Pr(X | E) = 2/3`, where `X` is a die
+/-- **The skewed die, section 5.1 of the drafts up to 28 Dec 2026**, source lines 593-595: "`Pr(X | E) = 2/3`, where `X` is a die
     landing 2 and `E` is the event that it lands even ... the die is uneven, heavily skewed
     towards the even numbers and, among them, towards 2 ... `X` has two-thirds on each [side of
     the peanut butter]".
@@ -899,7 +902,7 @@ theorem fair_die :
   simp [fairDie, Measure.cond, ind_true, ind_false]
   grind
 
-/-- **The footnote on partitions, section 5.1**, source line 610: "For any partition
+/-- **The footnote on partitions, section 5.1 of the drafts up to 28 Dec 2026**, source line 610: "For any partition
     `E_1, E_2, ...` of positive probability, finite or not, run the proof on `E_i` against its
     complement, the union of the rest: (S1) to (S3) give `π(X | E_i)` under `E_i`, and
     `π_+(X) = π(X | E_i)` with `E_i` learned, for each `i` on its own, so nothing depends on how
@@ -1022,7 +1025,7 @@ theorem amina_bayes (q h : Rat) (hq0 : 0 < q) (hq1 : q < 1) (hh0 : 0 ≤ h) (hh1
   simp [aminaPi, Measure.cond, aH, aR, ind_true, ind_false]
   grind
 
-/-- **The footnote on second-order probability, section 5.2**, source line 652: "you give a coin
+/-- **A footnote on second-order probability, of an earlier draft's section 5.2**, source line 652: "you give a coin
     0.55 for heads, toss it a hundred times to check, and get 55 heads. Had you tossed it a
     thousand times and got 550, your answer ... could be just the same, 0.55."
     Statement: `550/1000 = 55/100` (0.55). (Changed after the audit of 22 Nov: the conjunct
@@ -1031,7 +1034,8 @@ theorem coin_055 : (550:Rat)/1000 = 55/100 := by grind
 
 end Amina
 
-/-! ## Section 5.3: Jeffrey's rule (copied from YourProof.lean) -/
+/-! ## Jeffrey's rule (copied from YourProof.lean). Not in the paper as it now stands: section 5.3 of
+    the drafts up to 28 Dec 2026, from which the quotes in this part are taken -/
 
 section Jeffrey
 
@@ -1128,7 +1132,7 @@ end Measure
 
 theorem arithJzero (c nc : Rat) : (0 : Rat) * c + (1 - 0) * nc = nc := by grind
 
-/-- **(J) at the edges, section 5.3**, source line 672: "as Jeffrey himself notes ..., when
+/-- **(J) at the edges, section 5.3 of the drafts up to 28 Dec 2026**, source line 672: "as Jeffrey himself notes ..., when
     `u = 1` (or when it goes to 0) we have (B), by learning `E` or `¬E` respectively."
     Statement: (J) at `u = 0` gives every event its conditional value given `¬E`.
     Existing: `jeffrey_at_one` (YourProof.lean) gives the value given `E` at `u = 1`. -/
@@ -1138,7 +1142,7 @@ theorem jeffrey_at_zero {Ω : Type} (m : Measure Ω) {E : Ω → Prop} (hE : m.e
   show (0 : Rat) * m.cond X E + (1 - 0) * m.cond X (fun ω => ¬ E ω) = m.cond X (fun ω => ¬ E ω)
   exact arithJzero _ _
 
-/-- **Conditioning commutes, section 5.3**, source line 689: "Conditioning commutes: a
+/-- **Conditioning commutes, section 5.3 of the drafts up to 28 Dec 2026**, source line 689: "Conditioning commutes: a
     conjunction has no order. With `E` and `F` for the two things learned ..., (B) gives
     `P_j(X) = P_i(X | E ∧ F)` when `E` is learned first and `P_j(X) = P_i(X | F ∧ E)` when `F`
     is. These are one unconditional value."
@@ -1199,7 +1203,7 @@ theorem aF_E0 : afterF.P iE ≠ 0 := by
 theorem aF_E1 : afterF.P (fun p => ¬ iE p) ≠ 0 := by
   simp [afterF, Measure.jeffrey, Measure.cond, twoItems, iE, iF, ind_true, ind_false]; grind
 
-/-- **Two items in opposite orders, section 5.3**, source lines 689-691: "Now take two points
+/-- **Two items in opposite orders, section 5.3 of the drafts up to 28 Dec 2026**, source lines 689-691: "Now take two points
     at which you find yourself certain of the same evidence ... with the same two things learned
     at both ... in one order at the one and in the other order at the other. ... (J) can give the
     two points two values."
@@ -1253,7 +1257,7 @@ def nY : NPt → Prop | .eDY => True | _ => False
 theorem noisy_E0 : noisy.P nE ≠ 0 := by simp [noisy, nE, ind_true, ind_false]; grind
 theorem noisy_E1 : noisy.P (fun x => ¬ nE x) ≠ 0 := by simp [noisy, nE, ind_true, ind_false]; grind
 
-/-- **The noisy signal and the reliable device, section 5.3**, source line 695: "A noisy signal
+/-- **The noisy signal and the reliable device, section 5.3 of the drafts up to 28 Dec 2026**, source line 695: "A noisy signal
     that leaves you with 0.9 for `E` ... and a completely reliable measuring device that says that
     `E` took place with probability 0.9 have the same impact on `E`. In other words, given (B),
     learning either gives `E` the same value. (J) not only has us treat the two differently. It
@@ -1277,7 +1281,7 @@ theorem noisy_and_device :
     ?_, ?_, ?_, ?_⟩ <;>
   simp [noisy, Measure.jeffrey, Measure.cond, nE, nD, nY, ind_true, ind_false] <;> grind
 
-/-- **Amina's case at `u`, and at `u = 1`, section 5.3**, source line 703: "`π_A(H) = u · 1/3 +
+/-- **Amina's case at `u`, and at `u = 1`, section 5.3 of the drafts up to 28 Dec 2026**, source line 703: "`π_A(H) = u · 1/3 +
     (1-u) π_A(H | ¬R)` ... When Amin walks in, `u = 1`, the rule is conditioning on `R` from
     Sunday, and they are two values for `H` itself."
     Statement: (i) in any measure with `π_A(R) = u`, `0 < u < 1`, and `π_A(H | R) = 1/3`:
@@ -1556,7 +1560,7 @@ theorem sb_sunday (c : Rat) (hc0 : 0 ≤ c) (hc1 : c ≤ 1) :
   refine ⟨?_, ?_, ?_, ?_, fun h => by subst h; grind, fun h => by subst h; grind⟩ <;>
   simp [recUrn, prod2, rM, rT, rH, wt, ind_true, ind_false] <;> grind
 
-/-- `λ` of (15) on the six points of Appendix B: a quarter at each heads waking, an eighth at each
+/-- `λ` of (15 of Draft 3) on the six points of Appendix B: a quarter at each heads waking, an eighth at each
     tails waking. -/
 noncomputable def lamPt : Measure Point where
   ev := fun _ => True
@@ -1583,7 +1587,7 @@ noncomputable def lamPt : Measure Point where
     remaining combinations have equal shares, a third each. In `λ`, the heads combination has a
     half and the two tails combinations have a quarter each."
     Statement: on the recording's model, `Pr(H∧C | [M]) = Pr(¬H∧C | [M]) = Pr(¬H∧¬C | [M]) = 1/3`
-    and `Pr(H∧¬C | [M]) = 0`; on `λ` (15) on the six points, `λ(H∧C | a) = 1/2`,
+    and `Pr(H∧¬C | [M]) = 0`; on `λ` (15 of Draft 3) on the six points, `λ(H∧C | a) = 1/2`,
     `λ(¬H∧C | a) = λ(¬H∧¬C | a) = 1/4`. -/
 theorem lambda_cells :
     PrModel.cond (fun n => Hout n ∧ Cout n) Mout = 1/3 ∧
@@ -1606,7 +1610,7 @@ theorem arith_kappa (x y : Rat) (hx : 1/4 / x = 1/3) (hy : 1/4 / y = 1/3) :
 /-- **The measure `κ`, section 7.2**, source line 867: "If `κ` also gave heads 1/3 in each cell,
     then `κ(a)` and `κ(b)` would both have to equal 3/4. ... Two probabilities of 3/4 instead sum
     to 3/2, which is not a value of a measure."
-    Statement: in any measure with `κ(H ∧ a) = κ(H ∧ b) = 1/4` (17) and `κ(H | a) = κ(H | b) = 1/3`:
+    Statement: in any measure with `κ(H ∧ a) = κ(H ∧ b) = 1/4` (17 of Draft 3) and `κ(H | a) = κ(H | b) = 1/3`:
     `κ(a) = κ(b) = 3/4` and `κ(a) + κ(b) = 3/2`.
     Existing: `display17_no_third` (Displays.lean) derives `False` from the same hypotheses with
     `a`, `b` a partition. -/
@@ -1719,7 +1723,7 @@ theorem eps_mul (eps k n : Rat) (he : 0 < eps) (h : k / eps ≤ n) : k ≤ eps *
   rw [e1] at k1; exact k1
 
 /-- **The Doomsday factor with outsiders, section 7.3**, source line 911: "With `N` members added
-    under both hypotheses, the factor in (20) is `(N_L+N)/(N_S+N)`, and its limit is 1."
+    under both hypotheses, the factor in (16) is `(N_L+N)/(N_S+N)`, and its limit is 1."
     Statement: for populations `0 < N_S < N_L`, the factor is above 1 at every `N`, and for every
     positive rational `ε` it is within `ε` of 1 from some `N₀` on.
     Choice: "its limit is 1" is stated in the `ε`-`N₀` form, with `ε` rational. -/
@@ -1779,7 +1783,7 @@ def tW : Bool × Bool × Bool → Prop := fun p =>
   p.2.1 = false ∨ (p.2.1 = true ∧ ((p.1 = true ∧ p.2.2 = true) ∨ (p.1 = false ∧ p.2.2 = false)))
 
 /-- **`μ_1(H | W)`, section 7.5**, source line 925: "The value `ρ = 1` gives `μ_1(H | W) = 1/2`,
-    which is not your proved waking value of 1/3 in the Monday-only case." With (21), source
+    which is not your proved waking value of 1/3 in the Monday-only case." With (17), source
     lines 929-935: "In AMIN'S MONDAY ... `W` is certain on Monday and is `¬H` on Tuesday".
     Statement, on the model with Monday balls only (`c = 1`): `W` is "Monday or tails";
     `μ_ρ(H | W) = ρ/(1+ρ)`; at `ρ = 1` this is 1/2, which is not 1/3. -/
@@ -2279,88 +2283,6 @@ theorem planner_events (p : Rat) (hp0 : 0 < p) (hp1 : p ≤ 1) :
 
 end Driver
 
-/-! ## Section 10.1: the train -/
-
-section Train
-
-/-- The train: (England is in the final, France is in the final, if both won the third ticket's
-    celebration is England's), the first two at 1/2 each and independent ("I took each bet as fair
-    at even odds ... the bets independent"), the third at `r` (1/2 when taken at even odds). -/
-noncomputable def train (r : Rat) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) : Measure (Bool × Bool × Bool) :=
-  prod3 (1/2) (1/2) r hb0 hb1 hb0 hb1 hr0 hr1
-
-def trE : Bool × Bool × Bool → Prop := fun x => x.1 = true
-def trF : Bool × Bool × Bool → Prop := fun x => x.2.1 = true
-def trEF : Bool × Bool × Bool → Prop := fun x => x.1 = true ∧ x.2.1 = true
-/-- `O_E`: I came from England's celebration. -/
-def trOE : Bool × Bool × Bool → Prop := fun x =>
-  (x.1 = true ∧ x.2.1 = false) ∨ (x.1 = true ∧ x.2.1 = true ∧ x.2.2 = true)
-def trOF : Bool × Bool × Bool → Prop := fun x =>
-  (x.1 = false ∧ x.2.1 = true) ∨ (x.1 = true ∧ x.2.1 = true ∧ x.2.2 = false)
-
-/-- **The train, section 10.1**, source line 1184: "`Pr(E) = Pr(F) = 1/2`, the bets independent,
-    `Pr(E ∧ F) = 1/4`; and the third ticket gives `Pr(O_E) = 1/4 + 1/8 = 3/8`." Source lines
-    1188-1192: `π(E ∧ F | a) = Pr(E ∧ F | O_E) = (1/8)/(3/8) = 1/3`, `π(E ∧ F | b) =
-    Pr(E ∧ F | O_F) = 1/3`; "The conditional on the celebration I remember gives
-    `Pr(E ∧ F | E ∨ F) = 1/3` as well. ... Both differ from the 1/4 I gave both bets".
-    Statement, on the model at `r = 1/2`: these values; `Pr(E ∧ ¬F) = 1/4` and
-    `Pr(E ∧ F ∧ Z) = 1/8`. -/
-theorem train_values :
-    (train (1/2) hb0 hb1).P trE = 1/2 ∧ (train (1/2) hb0 hb1).P trF = 1/2 ∧
-    (train (1/2) hb0 hb1).P trEF = 1/4 ∧
-    (train (1/2) hb0 hb1).P (fun x => x.1 = true ∧ x.2.1 = false) = 1/4 ∧
-    (train (1/2) hb0 hb1).P (fun x => x.1 = true ∧ x.2.1 = true ∧ x.2.2 = true) = 1/8 ∧
-    (train (1/2) hb0 hb1).P trOE = 3/8 ∧
-    (train (1/2) hb0 hb1).cond trEF trOE = 1/3 ∧ (train (1/2) hb0 hb1).cond trEF trOF = 1/3 ∧
-    (train (1/2) hb0 hb1).cond trEF (fun x => trE x ∨ trF x) = 1/3 ∧ (1:Rat)/3 ≠ 1/4 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, by grind⟩ <;>
-  simp [train, prod3, Measure.cond, trE, trF, trEF, trOE, trOF, wt, ind_true, ind_false] <;> grind
-
-/-- **The train's cells, section 10.1**, source line 1192: "Both cells give a third, so by Sure
-    Thing (section 1.3) `π(E ∧ F) = 1/3` for every `0 < w < 1`."
-    Statement: any measure `π` with two cells `a`, `b` that partition it, `π(a) = w` with
-    `0 < w < 1`, and the construction's identities `π(E∧F | a) = Pr(E∧F | O_E)`,
-    `π(E∧F | b) = Pr(E∧F | O_F)` on the train model, gives `π(E ∧ F) = 1/3`.
-    Choice: the two cells are exclusive and exhaustive as sets (as in Appendix B), which gives
-    (4), `π(a ∧ b) = 0`, `π(a ∨ b) = 1`. -/
-theorem train_cells {Ω : Type} (π : Measure Ω) (EF a b : Ω → Prop) (hEF : π.ev EF) (ha : π.ev a)
-    (hb : π.ev b) (w : Rat) (hw : π.P a = w) (hw0 : 0 < w) (hw1 : w < 1)
-    (excl : ∀ ω, ¬ (a ω ∧ b ω)) (exh : ∀ ω, a ω ∨ b ω)
-    (ca : π.cond EF a = (train (1/2) hb0 hb1).cond trEF trOE)
-    (cb : π.cond EF b = (train (1/2) hb0 hb1).cond trEF trOF) : π.P EF = 1/3 := by
-  obtain ⟨_, _, _, _, _, _, v1, v2, _⟩ := train_values
-  have h_and : π.P (fun ω => a ω ∧ b ω) = 0 := by
-    rw [π.Pcongr (B := fun _ => False) (fun ω => ⟨fun h => excl ω h, fun h => h.elim⟩)]
-    exact π.P_false
-  have h_or : π.P (fun ω => a ω ∨ b ω) = 1 := by
-    rw [π.Pcongr (B := fun _ => True) (fun ω => ⟨fun _ => trivial, fun _ => exh ω⟩)]
-    exact π.total
-  have s := π.add ha hb excl
-  have pb : π.P b ≠ 0 := by grind
-  exact π.sure_thing_cells hEF ha hb (by grind) pb (ca.trans v1) (cb.trans v2) h_and h_or
-
-/-- **The third ticket at another price, section 10.1**, source line 1192: "Had I taken the third
-    ticket as fair at another price, `r` in place of 1/2, by the same count the two cells would
-    give `r/(1+r)` and `(1-r)/(2-r)`. The value would still be a third. Given a celebration, the
-    tickets give the two origins the probabilities `(1+r)/3` and `(2-r)/3`."
-    Statement, on the model at every `0 ≤ r ≤ 1`: `Pr(E∧F | O_E) = r/(1+r)`,
-    `Pr(E∧F | O_F) = (1-r)/(2-r)`, `Pr(E∧F | E ∨ F) = 1/3`, `Pr(O_E | E∨F) = (1+r)/3`,
-    `Pr(O_F | E∨F) = (2-r)/3`, and the cell values weighted by these give 1/3.
-    Choice: "the value would still be a third" is read as `Pr(E ∧ F | E ∨ F)`, equal to the
-    weighted sum with the origins' probabilities given a celebration; with other weights `w` the
-    sum is not 1/3 when `r ≠ 1/2` (the paper's "for every `0 < w < 1`" is said at `r = 1/2`). -/
-theorem train_any_price (r : Rat) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
-    (train r hr0 hr1).cond trEF trOE = r/(1+r) ∧
-    (train r hr0 hr1).cond trEF trOF = (1-r)/(2-r) ∧
-    (train r hr0 hr1).cond trEF (fun x => trE x ∨ trF x) = 1/3 ∧
-    (train r hr0 hr1).cond trOE (fun x => trE x ∨ trF x) = (1+r)/3 ∧
-    (train r hr0 hr1).cond trOF (fun x => trE x ∨ trF x) = (2-r)/3 ∧
-    (1+r)/3 * (r/(1+r)) + (2-r)/3 * ((1-r)/(2-r)) = 1/3 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, by grind⟩ <;>
-  simp [train, prod3, Measure.cond, trE, trF, trEF, trOE, trOF, wt, ind_true, ind_false] <;> grind
-
-end Train
-
 /-! ## Section 7.1: before and at the waking -/
 
 section Waking
@@ -2400,7 +2322,7 @@ Each theorem answers an item of `AUDIT_of_Cases_22nov.txt` (sections B and D). -
 
 section AuditAdded
 
-/-- **Item 1 (audit B1). Two values for `H` itself, section 5.3**, source line 703: "When Amin
+/-- **Item 1 (audit B1). Two values for `H` itself, section 5.3 of the drafts up to 28 Dec 2026**, source line 703: "When Amin
     walks in, `u = 1`, the rule is conditioning on `R` from Sunday, and they are two values for
     `H` itself."
     Statement: one type `Ω`, one event `H`, one event `R`. `Pr_A` is the Sunday measure with
@@ -2621,22 +2543,6 @@ theorem big_world_prior {Ω : Type} (m : Measure Ω) (W F : Ω → Prop) (hW : m
     (cert : m.P F = 1) : m.cond W F = m.P W :=
   every_history m F W hF hW cert
 
-/-- **Item 9 (audit D4). The train's cells are the lemma's ratios, section 10.1**, source line
-    1192: "In the tag-swapping lemma, heads given either waking day has that day's ball
-    probability divided by one plus that probability. The train's two cell values equal those
-    ratios, with `r` for the urn's `c`."
-    Statement, for every `0 ≤ r ≤ 1`: on the train model `Pr(E ∧ F | O_E)` equals, on the
-    recording at urn `r` (`recUrn r`), `Pr(H | [M]) = r/(1+r)`; and `Pr(E ∧ F | O_F)` equals
-    `Pr(H | [T]) = (1-r)/(1+(1-r))`. -/
-theorem train_is_lemma (r : Rat) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
-    (train r hr0 hr1).cond trEF trOE = (recUrn r hr0 hr1).cond rH rM ∧
-    (recUrn r hr0 hr1).cond rH rM = r/(1+r) ∧
-    (train r hr0 hr1).cond trEF trOF = (recUrn r hr0 hr1).cond rH rT ∧
-    (recUrn r hr0 hr1).cond rH rT = (1-r)/(1+(1-r)) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  simp [train, recUrn, prod3, prod2, Measure.cond, trEF, trOE, trOF, rH, rM, rT, wt, ind_true,
-    ind_false] <;> grind
-
 end AuditAdded
 
 end Cases
@@ -2704,9 +2610,6 @@ end Cases
 #print axioms Cases.z_consistency
 #print axioms Cases.clock_urn
 #print axioms Cases.planner_events
-#print axioms Cases.train_values
-#print axioms Cases.train_cells
-#print axioms Cases.train_any_price
 #print axioms Cases.gilad_before
 #print axioms Cases.tails_two_thirds
 #print axioms Cases.amina_one_space
@@ -2719,4 +2622,3 @@ end Cases
 #print axioms Cases.which_pair_tuesday
 #print axioms Cases.lemma_equal_tails
 #print axioms Cases.big_world_prior
-#print axioms Cases.train_is_lemma
